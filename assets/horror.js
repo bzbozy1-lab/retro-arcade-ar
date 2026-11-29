@@ -33,7 +33,19 @@ const magazineQueries={
 };
 const cards=document.querySelector('#gameGrid'), dialog=document.querySelector('#gameDialog');
 const sceneMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const cardTunes = new Set(['silent-hill-2', 'silent-hill-3', 'resident-evil-4', 'resident-evil-7']);
+const cardTunes = new Set([
+ 'silent-hill-2',
+ 'silent-hill-3',
+ 'resident-evil-4',
+ 'resident-evil-7',
+ 'alien-isolation',
+ 'little-nightmares',
+ 'little-nightmares-ii',
+ 'resident-evil-2',
+ 'resident-evil-3',
+ 'backrooms-escape-together',
+ 'poppy-playtime',
+]);
 const tune = new Audio();
 function stopTune() {
  if (!tune.hasAttribute('src')) return;
