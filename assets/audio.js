@@ -20,7 +20,7 @@
  };
  let enabled=true,context=null,master=null,voices=[],sequence=0,interacted=false,celebrationUntil=0;
  try{enabled=localStorage.getItem('carto-sound')!=='off'}catch(e){}
- const entrySources={gems:'assets/sounds/gems-entry.mp3',reference:'assets/sounds/reference-entry.mp3',horror:'assets/sounds/horror-entry.mp3'};
+ const entrySources={gems:'assets/sounds/quick/gems-entry.mp3',reference:'assets/sounds/quick/reference-entry.mp3',horror:'assets/sounds/quick/horror-entry.mp3'};
  let entryClip=null,entryPlayed=false,entryPending=false;
  function stopEntry(){
   if(entryClip)entryClip.pause();
@@ -30,6 +30,7 @@
   if(!src||!enabled||document.hidden||entryPlayed||entryPending)return;
   if(!entryClip){
    entryClip=new Audio(src);
+   entryClip.preload=navigator.connection?.saveData?'metadata':'auto';
    entryClip.volume=.65;
   }
   entryPending=true;
@@ -42,17 +43,32 @@
   }finally{entryPending=false;}
  }
  const navigationCueKey='carto-navigation-cue';
+ let pendingNavigation=null;
  const endOf=name=>Math.max(...scores[name].notes.map(n=>n[1]+n[2]))+.025;
  function stop(){sequence++;voices.forEach(v=>{try{v.stop();v.disconnect()}catch(e){}});voices=[]}
+ function getContext(){
+  if(!context){
+   const AudioEngine=window.AudioContext||window.webkitAudioContext;
+   if(!AudioEngine)return null;
+   context=new AudioEngine();
+   master=context.createGain();master.gain.value=.12;master.connect(context.destination);
+  }
+  return context;
+ }
+ function warmContext(){
+  try{
+   const engine=getContext();
+   if(engine&&engine.state!=='running'&&engine.state!=='closed')engine.resume().catch(()=>{});
+  }catch(e){}
+ }
  async function schedule(name,allowOff=false){
   if(!scores[name]||(!enabled&&!allowOff)||!interacted||document.hidden)return false;
   if(!allowOff&&name!=='achievement'&&Date.now()<celebrationUntil)return false;
   if(name==='achievement')celebrationUntil=Date.now()+600;
   stop();const request=sequence,deadline=performance.now()+150;
   try{
-   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
-   if(!context){context=new AC();master=context.createGain();master.gain.value=.12;master.connect(context.destination)}
-   if(context.state==='suspended')await context.resume();
+   const engine=getContext();if(!engine||engine.state==='closed')return false;
+   if(engine.state!=='running')await engine.resume();
    if(performance.now()>deadline||document.hidden||request!==sequence||(!enabled&&!allowOff)||context.state!=='running')return false;
    const start=context.currentTime+.008;
    scores[name].notes.forEach(([midi,delay,length,volume,type])=>{
@@ -80,7 +96,7 @@
  }
  async function setEnabled(value){
   interacted=true;enabled=!!value;stop();
-  if(!enabled)stopEntry();
+  if(!enabled){stopEntry();pendingNavigation=null;}
   try{localStorage.setItem('carto-sound',enabled?'on':'off')}catch(e){}
   paint();await schedule(enabled?'enable':'disable',true);
   window.CartoToast?.(enabled?'تم تشغيل المؤثرات الصوتية':'تم إيقاف المؤثرات الصوتية');
@@ -94,6 +110,10 @@
   if(!event.isTrusted||event.repeat||event.key==='Escape'||event.button>0)return;
   interacted=true;
   if(!enabled||event.target.closest?.('.arcade-sound'))return;
+  warmContext();
+  const navigation=pendingNavigation;
+  pendingNavigation=null;
+  if(navigation&&navigation.expires>Date.now())schedule(navigation.cue);
   playEntry();
   document.dispatchEvent(new Event('carto:audio-gesture'));
  }
@@ -106,7 +126,7 @@
  document.addEventListener('keydown',activateAudio,{capture:true});
  document.addEventListener('click',activateAudio,{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopEntry();}});
- window.addEventListener?.('pagehide',stopEntry);
+ window.addEventListener?.('pagehide',()=>{stop();stopEntry();pendingNavigation=null;});
  document.addEventListener('click',async event=>{
   if(event.target.closest('.arcade-sound')){setEnabled(!enabled);return}
   const attemptedLink=event.target.closest('a[href]');
@@ -146,8 +166,9 @@
    sessionStorage.removeItem(navigationCueKey);
    if(!enabled||!pending||pending.url!==location.href||pending.expires<Date.now()||
       performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+   pendingNavigation=pending;
    interacted=true;
-   schedule(pending.cue);
+   schedule(pending.cue).then(played=>{if(played&&pendingNavigation===pending)pendingNavigation=null;});
   }catch(e){}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

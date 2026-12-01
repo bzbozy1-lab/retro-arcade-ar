@@ -9,10 +9,9 @@
   if(played||pending||!enabled()||document.hidden)return;
   if(!clip){clip=new Audio('assets/sounds/sakhr-entry.m4a');clip.preload='auto';clip.volume=.65;clip.loop=false;clip.id='sakhrEntryAudio';clip.hidden=true;document.body.appendChild(clip);}
   const ticket=++attempt;pending=true;
-  const timeout=setTimeout(()=>{if(ticket===attempt&&!played)stop();},450);
   try{await clip.play();if(ticket!==attempt)return;if(!enabled()||document.hidden){clip.pause();return;}played=true;}
   catch(error){/* Autoplay can be denied: retry only on an explicit interaction. */}
-  finally{clearTimeout(timeout);if(ticket===attempt)pending=false;}
+  finally{if(ticket===attempt)pending=false;}
  }
  document.addEventListener('click',event=>{if(isToggle(event)){if(enabled())play();else stop();}});
  document.addEventListener('carto:audio-gesture',play);
