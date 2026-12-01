@@ -1,4 +1,6 @@
 const games=[
+ { "scene":"bloodborne","hasScene":false,"title":"Bloodborne","type":"survival","device":"ps4","note":"صيد الوحوش في مدينة قوطية","summary":"تدخل مدينة يارنام بحثًا عن علاج، فتجد شوارعها وقد اجتاحها وباء يحوّل أهلها إلى وحوش. تتقدّم بين الأزقة والكنائس، وتتعلم متى تراوغ ومتى تبادر بالهجوم أثناء ليلة الصيد.","img":"https://image.api.playstation.com/vulcan/img/rnd/202011/0713/WSZqsrnejjt85wYmUqeBQvMQ.png","url":"https://www.playstation.com/en-us/games/bloodborne/"},
+ { "scene":"dying-light","hasScene":false,"title":"Dying Light","type":"survival","note":"باركور وهروب بعد حلول الظلام","summary":"يدخل كايل كرين مدينة حرّان الخاضعة للحجر، ويتنقّل فوق أسطحها بحثًا عن المؤن والناجين. حين يحلّ الليل تخرج كائنات أشد خطرًا، ويصبح الوصول إلى أقرب ملجأ جزءًا من خطة النجاة.","img":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/header.jpg","url":"https://dyinglightgame.com/dying-light-1/?lang=en"},
  { "scene":"silent-hill-2",title:'Silent Hill 2',device:'ps2',type:'psych',note:'ضباب وعزلة ورعب نفسي',summary:"يتلقّى جيمس رسالة من زوجته الراحلة تطلب منه لقاءها في سايلنت هيل. يقوده البحث عنها عبر شوارع يبتلعها الضباب، فيما تزداد أسئلته كلما اقترب من المكان الذي وعدته بالانتظار فيه.",img:'https://upload.wikimedia.org/wikipedia/en/9/95/Silent_Hill_2.jpg',url:'https://www.konami.com/games/silenthill/'},
  { "scene":"resident-evil-4",title:'Resident Evil 4',device:'gamecube',type:'survival',note:'موارد محدودة ومواجهة مباشرة',summary:"يصل ليون إلى قرية نائية بحثًا عن ابنة الرئيس الأمريكي. أهل القرية في استقباله، لكنهم يطاردونه بالأدوات التي كانوا يعملون بها. وفّر ذخيرتك واختر أين تقف قبل أن تحاصرك المجموعة.",img:'https://upload.wikimedia.org/wikipedia/en/d/d9/Resi4-gc-cover.jpg',url:'https://store.steampowered.com/app/254700/Resident_Evil_4_2005/'},
  { "scene":"dead-space",title:'Dead Space',device:'ps3',type:'survival',note:'عزلة على متن سفينة فضائية',summary:"يصعد المهندس آيزك كلارك إلى سفينة التعدين إيشيمورا بعد انقطاع الاتصال بها. سرعان ما يجد نفسه يواجه مخلوقات لا تسقط بسهولة. التصويب على أطرافها أهم من سرعة إطلاق النار.",img:'https://upload.wikimedia.org/wikipedia/en/5/57/Dead_Space_Box_Art.jpg',url:'https://store.steampowered.com/app/17470/Dead_Space_2008/'},
@@ -48,7 +50,11 @@ const cardTunes = new Set([
  'silent-hill-3',
  'resident-evil-4',
  'resident-evil-7',
+ 'bloodborne',
+ 'dying-light',
+ 'the-evil-within-2',
 ]);
+const replacedTunes = new Set(['little-nightmares-ii', 'resident-evil-4']);
 const preparedTunes = new Map();
 let activeTune;
 
@@ -59,7 +65,8 @@ function prepareTune(key, preload = 'metadata') {
   audio = new Audio();
   audio.preload = preload;
   const folder = quickTunes.has(key) ? 'quick/' : '';
-  audio.src = 'assets/horror/sounds/' + folder + key + '.mp3';
+  const version = replacedTunes.has(key) ? '?v=horror-audio-3' : '';
+  audio.src = 'assets/horror/sounds/' + folder + key + '.mp3' + version;
   preparedTunes.set(key, audio);
  } else if (preload === 'auto') {
   audio.preload = 'auto';
@@ -145,7 +152,7 @@ for(const game of games){
   dialog.querySelector('#gameMagazines').href='magazines.html?'+new URLSearchParams({q:query});
   if (game.scene === 'alien-isolation') dialogActions.prepend(translationLink);
   else translationLink.remove();
-  currentScene = game.scene;
+  currentScene = game.hasScene === false ? null : game.scene;
   dialog.showModal();
   stopTune();
   if (cardTunes.has(game.scene)) {
