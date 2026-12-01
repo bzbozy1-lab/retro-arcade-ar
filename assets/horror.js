@@ -33,11 +33,7 @@ const magazineQueries={
 };
 const cards=document.querySelector('#gameGrid'), dialog=document.querySelector('#gameDialog');
 const sceneMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const cardTunes = new Set([
- 'silent-hill-2',
- 'silent-hill-3',
- 'resident-evil-4',
- 'resident-evil-7',
+const quickTunes = new Set([
  'alien-isolation',
  'little-nightmares',
  'little-nightmares-ii',
@@ -46,13 +42,45 @@ const cardTunes = new Set([
  'backrooms-escape-together',
  'poppy-playtime',
 ]);
-const tune = new Audio();
-function stopTune() {
- if (!tune.hasAttribute('src')) return;
- tune.pause();
- tune.removeAttribute('src');
- tune.load();
+const cardTunes = new Set([
+ ...quickTunes,
+ 'silent-hill-2',
+ 'silent-hill-3',
+ 'resident-evil-4',
+ 'resident-evil-7',
+]);
+const preparedTunes = new Map();
+let activeTune;
+
+function prepareTune(key, preload = 'metadata') {
+ if (!window.CartoAudio?.enabled || document.hidden) return;
+ let audio = preparedTunes.get(key);
+ if (!audio || audio.error) {
+  audio = new Audio();
+  audio.preload = preload;
+  const folder = quickTunes.has(key) ? 'quick/' : '';
+  audio.src = 'assets/horror/sounds/' + folder + key + '.mp3';
+  preparedTunes.set(key, audio);
+ } else if (preload === 'auto') {
+  audio.preload = 'auto';
+ }
+ return audio;
 }
+
+function stopTune() {
+ if (!activeTune) return;
+ activeTune.pause();
+ if (activeTune.currentTime > 0) activeTune.currentTime = 0;
+ activeTune = null;
+}
+
+const tuneObserver = 'IntersectionObserver' in window && !navigator.connection?.saveData
+ ? new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+   if (entry.isIntersecting && prepareTune(entry.target.dataset.tune)) observer.unobserve(entry.target);
+  }
+ }, { rootMargin: '160px 0px' })
+ : null;
 const translationLink = document.createElement('a');
 translationLink.className = 'horror-more';
 translationLink.href = 'translation.html?id=alien-isolation';
@@ -99,6 +127,16 @@ for(const game of games){
  const button=card.querySelector('[data-details]');button.dataset.details=game.title;
  button.dataset.device=game.device||'unknown';
  button.setAttribute('aria-label','تفاصيل '+game.title);
+ if (cardTunes.has(game.scene)) {
+  button.dataset.tune = game.scene;
+  tuneObserver?.observe(button);
+  button.addEventListener('pointerenter', event => {
+   if (event.pointerType === 'mouse' && !navigator.connection?.saveData) prepareTune(game.scene, 'auto');
+  });
+  button.addEventListener('focus', () => {
+   if (!navigator.connection?.saveData) prepareTune(game.scene, 'auto');
+  });
+ }
  button.addEventListener('click',()=>{
   dialog.querySelector('#gameTitle').textContent=game.title;
   dialog.querySelector('#gameSummary').textContent=game.summary;
@@ -109,12 +147,12 @@ for(const game of games){
   else translationLink.remove();
   currentScene = game.scene;
   dialog.showModal();
-  updateScene();
   stopTune();
-  if (cardTunes.has(game.scene) && window.CartoAudio?.enabled) {
-   tune.src = 'assets/horror/sounds/' + game.scene + '.mp3';
-   tune.play().catch(() => {});
+  if (cardTunes.has(game.scene)) {
+   activeTune = prepareTune(game.scene, 'auto');
+   activeTune?.play().catch(() => {});
   }
+  updateScene();
   dialog.dispatchEvent(new Event('carto:game-details-open'));
  });
  cards.append(card);
