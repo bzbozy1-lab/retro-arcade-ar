@@ -42,7 +42,7 @@ function loadImages(){
    if(record.thumbnail&&img.getAttribute('src')===record.thumbnail)img.src=record.image;
    else fallbackCover(box,title);
   });
-  const source=document.createElement('a');source.className='source';source.href=record.imageSource||record.source;
+  const source=document.createElement('a');source.className='source';source.href=record.thumbnailSource||record.imageSource||record.source;
   source.target='_blank';source.rel='noopener';source.textContent='مصدر الصورة ↗';
   if(record.imageCredit)source.title=record.imageCredit;
   const label=document.createElement('span');label.className='cover-kind';label.textContent=record.imageKind;
@@ -59,13 +59,13 @@ function loadImages(){
   else if(imageObserver)imageObserver.observe(box);
   else load(box,'lazy');
  });
- document.dispatchEvent(new CustomEvent('carto:catalog-render'));
+ if(imageObserver)document.dispatchEvent(new CustomEvent('carto:catalog-render'));
 }
 function gameDetails(title,device){
  const r=catalog()[title],d=DEVICES.find(x=>x.id===device);
  const searchUrl='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(title+' video game cover');
  const cover=coverRecord(title,device);
- const coverSource=cover?.imageSource||cover?.source;
+ const coverSource=cover?.thumbnailSource||cover?.imageSource||cover?.source;
  const imageDetails='<div class="mobile-cover-links">'+
   (coverSource?'<p><a href="'+esc(coverSource)+'" target="_blank" rel="noopener">مصدر الصورة ↗</a></p>':'')+
   '<p><a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">بحث عن الغلاف ↗</a></p>'+gameMuseumLink(d)+'</div>';
