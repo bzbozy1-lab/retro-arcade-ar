@@ -1,8 +1,8 @@
 const games=[
- { "scene":"bloodborne","hasScene":false,"title":"Bloodborne","type":"survival","device":"ps4","note":"النجاة من المدينة الغارقة في الظلمات","summary":"تدخل مدينة يارنام بحثًا عن علاج، فتجد شوارعها وقد اجتاحها وباء يحوّل أهلها إلى وحوش. تتقدّم بين الأزقة والكنائس، وتتعلم متى تراوغ ومتى تبادر بالهجوم أثناء ليلة الصيد.","img":"https://image.api.playstation.com/vulcan/img/rnd/202011/0713/WSZqsrnejjt85wYmUqeBQvMQ.png","url":"https://www.playstation.com/en-us/games/bloodborne/"},
- { "scene":"dying-light","hasScene":false,"title":"Dying Light","type":"survival","note":"باركور وهروب بعد حلول الظلام","summary":"يدخل كايل كرين مدينة حرّان الخاضعة للحجر، ويتنقّل فوق أسطحها بحثًا عن المؤن والناجين. حين يحلّ الليل تخرج كائنات أشد خطرًا، ويصبح الوصول إلى أقرب ملجأ جزءًا من خطة النجاة.","img":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/header.jpg","url":"https://dyinglightgame.com/dying-light-1/?lang=en"},
+ { "scene":"bloodborne","title":"Bloodborne","type":"survival","device":"ps4","note":"النجاة من المدينة الغارقة في الظلمات","summary":"تدخل مدينة يارنام بحثًا عن علاج، فتجد شوارعها وقد اجتاحها وباء يحوّل أهلها إلى وحوش. تتقدّم بين الأزقة والكنائس، وتتعلم متى تراوغ ومتى تبادر بالهجوم أثناء ليلة الصيد.","img":"https://image.api.playstation.com/vulcan/img/rnd/202011/0713/WSZqsrnejjt85wYmUqeBQvMQ.png","url":"https://www.playstation.com/en-us/games/bloodborne/"},
+ { "scene":"dying-light","title":"Dying Light","type":"survival","note":"باركور وهروب بعد حلول الظلام","summary":"يدخل كايل كرين مدينة حرّان الخاضعة للحجر، ويتنقّل فوق أسطحها بحثًا عن المؤن والناجين. حين يحلّ الليل تخرج كائنات أشد خطرًا، ويصبح الوصول إلى أقرب ملجأ جزءًا من خطة النجاة.","img":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/header.jpg","url":"https://dyinglightgame.com/dying-light-1/?lang=en"},
  { "scene":"silent-hill-2",title:'Silent Hill 2',device:'ps2',type:'psych',note:'ضباب وعزلة ورعب نفسي',summary:"يتلقّى جيمس رسالة من زوجته الراحلة تطلب منه لقاءها في سايلنت هيل. يقوده البحث عنها عبر شوارع يبتلعها الضباب، فيما تزداد أسئلته كلما اقترب من المكان الذي وعدته بالانتظار فيه.",img:'https://upload.wikimedia.org/wikipedia/en/9/95/Silent_Hill_2.jpg',url:'https://www.konami.com/games/silenthill/'},
- { "scene":"resident-evil-4",title:'Resident Evil 4',device:'gamecube',type:'survival',note:'موارد محدودة ومواجهة مباشرة',summary:"يصل ليون إلى قرية نائية بحثًا عن ابنة الرئيس الأمريكي. أهل القرية في استقباله، لكنهم يطاردونه بالأدوات التي كانوا يعملون بها. وفّر ذخيرتك واختر أين تقف قبل أن تحاصرك المجموعة.",img:'https://upload.wikimedia.org/wikipedia/en/d/d9/Resi4-gc-cover.jpg',url:'https://store.steampowered.com/app/254700/Resident_Evil_4_2005/'},
+ { "scene":"resident-evil-4",sceneImage:"resident-evil-4.png",sceneAlt:"شعار Resident Evil 4 أمام غابة حمراء",title:'Resident Evil 4',device:'gamecube',type:'survival',note:'موارد محدودة ومواجهة مباشرة',summary:"يصل ليون إلى قرية نائية بحثًا عن ابنة الرئيس الأمريكي. أهل القرية في استقباله، لكنهم يطاردونه بالأدوات التي كانوا يعملون بها. وفّر ذخيرتك واختر أين تقف قبل أن تحاصرك المجموعة.",img:'https://upload.wikimedia.org/wikipedia/en/d/d9/Resi4-gc-cover.jpg',url:'https://store.steampowered.com/app/254700/Resident_Evil_4_2005/'},
  { "scene":"dead-space",title:'Dead Space',device:'ps3',type:'survival',note:'عزلة على متن سفينة فضائية',summary:"يصعد المهندس آيزك كلارك إلى سفينة التعدين إيشيمورا بعد انقطاع الاتصال بها. سرعان ما يجد نفسه يواجه مخلوقات لا تسقط بسهولة. التصويب على أطرافها أهم من سرعة إطلاق النار.",img:'https://upload.wikimedia.org/wikipedia/en/5/57/Dead_Space_Box_Art.jpg',url:'https://store.steampowered.com/app/17470/Dead_Space_2008/'},
  { "scene":"at-dead-of-night",title:'At Dead of Night',type:'chase',note:'اختباء ومطاردة داخل فندق',summary:"تحتجز مايا في فندق يطاردها فيه صاحبه جيمي. تنتقل بين الغرف، وتستخدم جهازًا للتواصل مع الأرواح حتى تعرف ما جرى للنزلاء، فيما تصغي لخطوات جيمي في الممر.",img:'assets/covers/gems/at-dead-of-night.webp',url:'https://store.steampowered.com/app/1450830/At_Dead_Of_Night/'},
  { "scene":"silent-hill-3","title":"Silent Hill 3","type":"psych","note":"توتر نفسي وغموض","summary":"تبدأ حكاية هيذر في مركز تسوّق مألوف، ثم تتبدل قاعاته إلى مكان يصعب التعرّف عليه. وكلما حاولت الخروج، ظهرت دلائل تربط ما تراه بماضيها وببلدة سايلنت هيل.","device":"ps2","img":"https://thumb.wikimedia.org/wikipedia/en/thumb/c/ca/Sh3_boxart.jpg/250px-Sh3_boxart.jpg","url":"https://en.wikipedia.org/wiki/Silent_Hill_3"},
@@ -43,6 +43,7 @@ const quickTunes = new Set([
  'resident-evil-3',
  'backrooms-escape-together',
  'poppy-playtime',
+ 'the-quarry',
 ]);
 const cardTunes = new Set([
  ...quickTunes,
@@ -95,13 +96,17 @@ translationLink.textContent = 'تعريب اللعبة';
 const dialogActions = dialog.querySelector('.horror-dialog-actions');
 const scene = dialog.querySelector('#gameScene');
 const sceneFrame = scene.parentElement;
-let currentScene;
+let currentGame;
 function updateScene() {
- if (dialog.open && currentScene && !sceneMotion.matches) {
-  scene.src = 'assets/horror/scenes/' + currentScene + '.gif?v=clear-1';
+ const still = currentGame?.sceneImage;
+ const animation = !sceneMotion.matches && currentGame?.scene;
+ if (dialog.open && (still || animation)) {
+  scene.alt = still ? currentGame.sceneAlt : '';
+  scene.src = 'assets/horror/scenes/' + (still || animation + '.gif?v=clear-1');
   sceneFrame.hidden = false;
  } else {
   sceneFrame.hidden = true;
+  scene.alt = '';
   scene.removeAttribute('src');
  }
 }
@@ -110,7 +115,7 @@ scene.addEventListener('error', () => {
 });
 dialog.addEventListener('close', () => {
  if (dialog.open) return;
- currentScene = null;
+ currentGame = null;
  updateScene();
  stopTune();
 });
@@ -152,7 +157,7 @@ for(const game of games){
   dialog.querySelector('#gameMagazines').href='magazines.html?'+new URLSearchParams({q:query});
   if (game.scene === 'alien-isolation') dialogActions.prepend(translationLink);
   else translationLink.remove();
-  currentScene = game.hasScene === false ? null : game.scene;
+  currentGame = game;
   dialog.showModal();
   stopTune();
   if (cardTunes.has(game.scene)) {
