@@ -32,22 +32,33 @@ let imageObserver;
 function loadImages(){
  if(imageObserver)imageObserver.disconnect();
  const boxes=[...document.querySelectorAll('.gameimage[data-title]')];
- function load(box){
+ function load(box,loading='eager',priority='auto'){
   const title=box.dataset.title,record=coverRecord(title,box.dataset.coverDevice);
   if(!record?.image){fallbackCover(box,title);return}
-  const img=document.createElement('img');img.loading='lazy';img.decoding='async';
-  img.alt=record.imageKind+' — '+displayName(title);img.src=record.image;
-  img.addEventListener('error',()=>fallbackCover(box,title),{once:true});
+  const img=document.createElement('img');
+  img.loading=loading;img.decoding='async';img.fetchPriority=priority;
+  img.alt=record.imageKind+' — '+displayName(title);
+  img.addEventListener('error',()=>{
+   if(record.thumbnail&&img.getAttribute('src')===record.thumbnail)img.src=record.image;
+   else fallbackCover(box,title);
+  });
   const source=document.createElement('a');source.className='source';source.href=record.imageSource||record.source;
   source.target='_blank';source.rel='noopener';source.textContent='مصدر الصورة ↗';
+  if(record.imageCredit)source.title=record.imageCredit;
   const label=document.createElement('span');label.className='cover-kind';label.textContent=record.imageKind;
-  box.replaceChildren(img,source,label);
+  box.prepend(img);box.append(source,label);
+  img.src=record.thumbnail||record.image;
  }
- if(!('IntersectionObserver' in window)){boxes.forEach(load);return}
- imageObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){imageObserver.unobserve(entry.target);load(entry.target)}
- }),{rootMargin:'350px'});
- boxes.forEach(box=>imageObserver.observe(box));
+ if('IntersectionObserver' in window){
+  imageObserver=new IntersectionObserver((entries,observer)=>entries.forEach(entry=>{
+   if(entry.isIntersecting&&entry.target.isConnected){observer.unobserve(entry.target);load(entry.target)}
+  }),{rootMargin:'480px 0px'});
+ }
+ boxes.forEach((box,index)=>{
+  if(index<4&&box.getBoundingClientRect().top<window.innerHeight+240)load(box,'eager','high');
+  else if(imageObserver)imageObserver.observe(box);
+  else load(box,'lazy');
+ });
  document.dispatchEvent(new CustomEvent('carto:catalog-render'));
 }
 function gameDetails(title,device){

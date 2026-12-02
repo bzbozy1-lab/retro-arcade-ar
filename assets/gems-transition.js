@@ -1,6 +1,6 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const speed = matchMedia('(pointer: coarse)').matches ? .63 : 1;
+  const speed = matchMedia('(pointer: coarse)').matches ? .46 : .58;
   const nav = performance.getEntriesByType('navigation')[0];
   if (reduced.matches || document.hidden || location.hash ||
       (nav && nav.type !== 'navigate') || !Element.prototype.animate) return;
