@@ -44,6 +44,7 @@ const quickTunes = new Set([
  'backrooms-escape-together',
  'poppy-playtime',
  'the-quarry',
+ 'the-evil-within-2',
 ]);
 const cardTunes = new Set([
  ...quickTunes,
@@ -53,7 +54,6 @@ const cardTunes = new Set([
  'resident-evil-7',
  'bloodborne',
  'dying-light',
- 'the-evil-within-2',
 ]);
 const replacedTunes = new Set(['little-nightmares-ii', 'resident-evil-4']);
 const preparedTunes = new Map();
