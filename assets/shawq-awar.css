@@ -179,26 +179,28 @@ html[data-theme] footer.footer:has(.shawq-wordmark) .footerin {
   display: grid;
   grid-template-columns: minmax(165px, 1fr) minmax(0, 3fr);
   align-items: center;
-  gap: 12px clamp(14px, 3vw, 30px);
-  padding-block: 20px 14px;
+  gap: 8px clamp(14px, 3vw, 30px);
+  padding-block: 14px 10px;
 }
 html[data-theme] footer.footer:has(.shawq-wordmark) .footerlinks {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   max-width: none;
-  gap: 3px 7px;
+  gap: 2px 7px;
 }
 html[data-theme] footer.footer:has(.shawq-wordmark) .footerlinks a {
   display: grid;
   place-items: center;
-  min-width: 0;
-  min-height: 29px;
-  padding: 2px;
+  justify-self: center;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 2px 6px;
   color: var(--footer-ink) !important;
   text-align: center;
   text-decoration: none;
   text-shadow: none;
-  font: 700 clamp(13px, 1.14vw, 16px)/1.25 Tajawal, "Segoe UI", Tahoma, sans-serif;
+  font: 600 12px/1.25 Tajawal, "Segoe UI", Tahoma, sans-serif;
 }
 html[data-theme] footer.footer:has(.shawq-wordmark) .footerlinks a:is(:hover,:focus-visible) {
   color: #172426 !important;
@@ -246,6 +248,8 @@ footer.footer .shawq-footer-credit {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
   direction: ltr;
+  inline-size: min(calc(100% - 24px), 900px);
+  margin-inline: auto;
   aspect-ratio: 4.7 / 1;
   border-top: 1px solid var(--footer-border);
   border-bottom: 3px solid var(--footer-rule);
@@ -253,7 +257,7 @@ footer.footer .shawq-footer-credit {
 }
 .shawq-footer-scene .sky { position: absolute; inset: 0; z-index: -1; }
 .shawq-footer-scene .orb {
-  position: absolute; width: clamp(30px, 5vw, 69px); aspect-ratio: 1;
+  position: absolute; width: 3.8%; aspect-ratio: 1;
   left: 28%; top: 7%; background: var(--footer-sky-object);
   clip-path: polygon(34% 0,66% 0,66% 8%,82% 8%,82% 18%,92% 18%,92% 34%,100% 34%,100% 66%,92% 66%,92% 82%,82% 82%,82% 92%,66% 92%,66% 100%,34% 100%,34% 92%,18% 92%,18% 82%,8% 82%,8% 66%,0 66%,0 34%,8% 34%,8% 18%,18% 18%,18% 8%,34% 8%);
 }
@@ -310,7 +314,7 @@ html[data-theme="dark"] .shawq-footer-scene .river-glints { background: #a9d3fca
 }
 
 @media (max-width: 760px) {
-  .shawq-footer-scene { min-height: 88px; }
+  .shawq-footer-scene { min-height: 76px; }
   .shawq-footer-scene .river-glints { display: none; }
 }
 
