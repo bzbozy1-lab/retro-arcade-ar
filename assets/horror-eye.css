@@ -1,0 +1,39 @@
+.horror-eye { image-rendering: pixelated; object-fit: contain; }
+
+.horror-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 2vw, 20px);
+}
+
+.horror-title h1 { min-inline-size: 0; }
+
+.horror-title-eye {
+  flex: none;
+  inline-size: clamp(64px, 8.5vw, 104px);
+  block-size: auto;
+  padding: clamp(7px, 1vw, 12px);
+  background: #151421;
+  border: 1px solid #87525a;
+  box-shadow: 4px 4px 0 #09090d;
+}
+
+.horror-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  inline-size: 100%;
+}
+
+.horror-card-eye {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+@media (max-width: 380px) {
+  .horror-title-eye { inline-size: 54px; }
+  .horror-card-eye { inline-size: 20px; block-size: 20px; }
+}

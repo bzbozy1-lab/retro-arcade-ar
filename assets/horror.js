@@ -141,7 +141,7 @@ document.addEventListener('click', event => {
 for(const game of games){
  const card=document.createElement('article');
  card.className='horror-card gamecard';card.dataset.type=game.type;
- card.innerHTML='<div class="horror-art"><img alt="" loading="lazy" decoding="async"></div><div class="horror-card-body"><span class="horror-kind"></span><h3 lang="en" dir="ltr"></h3><p></p><div class="horror-card-actions cardbottom"><button class="horror-more" type="button" data-details>تفاصيل اللعبة</button></div></div>';
+ card.innerHTML='<div class="horror-art"><img alt="" loading="lazy" decoding="async"></div><div class="horror-card-body"><div class="horror-card-meta"><span class="horror-kind"></span><img class="horror-eye horror-card-eye" src="assets/horror-eye.png" width="24" height="24" alt="" decoding="async"></div><h3 lang="en" dir="ltr"></h3><p></p><div class="horror-card-actions cardbottom"><button class="horror-more" type="button" data-details>تفاصيل اللعبة</button></div></div>';
  const image=card.querySelector('img');if(game.img){
   image.addEventListener('error',()=>image.remove(),{once:true});
   image.src=game.img;
