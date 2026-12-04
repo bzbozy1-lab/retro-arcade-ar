@@ -45,6 +45,17 @@ const quickTunes = new Set([
  'poppy-playtime',
  'the-quarry',
  'the-evil-within-2',
+ 'fears-to-fathom',
+ 'pt',
+ 'dead-space',
+ 'until-dawn',
+ 'amanda-the-adventurer',
+ 'bendy-and-the-ink-machine',
+ 'alone-in-the-dark',
+ 'outlast',
+ 'choo-choo-charles',
+ 'five-nights-at-freddys',
+ 'at-dead-of-night',
 ]);
 const cardTunes = new Set([
  ...quickTunes,
