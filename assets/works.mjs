@@ -61,11 +61,7 @@ function translationCard(game) {
     '<div class="work-game-copy"><span class="work-status">' + escapeHTML(game.status) +
     '</span><h2 lang="en" dir="ltr">' + escapeHTML(game.title) + '</h2><p class="work-meta">' +
     escapeHTML(game.platform) + '</p><p>' + escapeHTML(game.description) +
-    '</p><div class="work-actions">' + (game.downloads || []).map(file => link(file.url, file.label, 'work-button work-download')).join('') +
-    '</div>' + translationScreenshots(game) + ((game.patchSteps?.length || game.launchSteps?.length) ? '<details class="work-guide"><summary>طريقة التركيب والتشغيل' + (game.emulator ? ' على ' + escapeHTML(game.emulator) : '') + '</summary>' +
-      listSection('متطلبات التشغيل', game.requirements) + listSection('خطوات التركيب', game.patchSteps, true) +
-      listSection('خطوات التشغيل', game.launchSteps, true) + '<a href="' + url + '">تفاصيل التعريب ←</a></details>' : '') +
-    '</div></article>';
+    '</p><div class="work-actions"><a class="work-button" href="' + url + '">تفاصيل التعريب</a></div></div></article>';
 }
 function translations(data) {
   const grid = $('#translationGrid');
