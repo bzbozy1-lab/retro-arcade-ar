@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "Arabixel Adventure";
+  src: url("fonts/arabixel-adventure.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.translation-quote {
+  max-inline-size: 27rem;
+  margin: 1rem 0 0;
+  padding: .8rem 1rem .55rem;
+  color: #18243a;
+  background: #fff4d9;
+  border: 3px solid #263957;
+  border-block-start-color: #3d56b0;
+  box-shadow: 5px 5px 0 #8795ab, inset 0 0 0 2px #d8c99e;
+}
+
+.translation-quote blockquote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  font: 400 clamp(24px, 5.5vw, 31px)/1.65 "Arabixel Adventure", Tajawal, sans-serif;
+  text-align: center;
+}
+
+.translation-quote-line { display: block; }
+
+.translation-quote-icon {
+  display: block;
+  inline-size: clamp(32px, 8vw, 48px);
+  block-size: auto;
+  image-rendering: pixelated;
+}
+
+.translation-quote-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .5rem;
+  margin-block-start: .35rem;
+  border-block-start: 2px solid #c4b58d;
+  padding-block-start: .35rem;
+  font: 700 .74rem/1.5 Tajawal, sans-serif;
+}
+
+body[data-works="translations"] .translation-quote .translation-quote-credit a {
+  color: #263f7d;
+  text-decoration: underline;
+}
+
+body[data-works="translations"] .translation-quote .translation-quote-credit a:focus-visible {
+  outline: 2px solid #263f7d;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  [data-works="translations"] .work-hero > div:first-child { display: contents; }
+  [data-works="translations"] .work-hero h1 { grid-column: 1; grid-row: 1; }
+  [data-works="translations"] .work-hero .work-stamp { grid-column: 2; grid-row: 1; }
+  .translation-quote { grid-column: 1 / -1; grid-row: 2; margin-block-start: 0; }
+}
+
+@media (max-width: 360px) {
+  .translation-quote blockquote { grid-template-columns: minmax(0, 1fr); }
+  .translation-quote-icon { display: none; }
+}
