@@ -248,12 +248,20 @@ footer.footer .shawq-footer-credit {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
   direction: ltr;
-  inline-size: min(calc(100% - 24px), 900px);
+  inline-size: min(100%, 1320px);
   margin-inline: auto;
   aspect-ratio: 4.7 / 1;
+}
+.shawq-footer-panorama {
+  position: relative;
   border-top: 1px solid var(--footer-border);
   border-bottom: 3px solid var(--footer-rule);
   background: linear-gradient(var(--footer-scene-top), var(--footer-scene-bottom));
+}
+@media (min-width: 1321px) {
+  .shawq-footer-scene {
+    mask-image: linear-gradient(to right, transparent, #000 4.5%, #000 95.5%, transparent);
+  }
 }
 .shawq-footer-scene .sky { position: absolute; inset: 0; z-index: -1; }
 .shawq-footer-scene .orb {
@@ -304,7 +312,7 @@ html[data-theme="dark"] .shawq-footer-scene .detail:not(.night-lights) { filter:
   background: #addef58c; box-shadow: 9px 12px #addef57d, -9px 21px #b8d8ef75;
 }
 html[data-theme="dark"] .shawq-footer-scene .river-glints { background: #a9d3fcac; box-shadow: 9px 12px #a9d3fc9c, -9px 21px #c2e1ff91; }
-.shawq-footer-scene::after {
+.shawq-footer-panorama::after {
   content: ""; position: absolute; bottom: 0; inset-inline: 0; height: 10px;
   background:
     repeating-linear-gradient(90deg,#f0dfb29e 0 5px,transparent 5px 10px) bottom left / auto 4px repeat-x,
@@ -407,25 +415,55 @@ html[data-theme] header.nav:has(.shawq-wordmark) .navlinks > a:focus-visible {
   header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks::before,
   header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks::after {
     content: "";
-    position: absolute;
     bottom: 8px;
     width: var(--shelf-width);
-    aspect-ratio: 128 / 48;
-    background: center / contain no-repeat;
-    image-rendering: pixelated;
-    filter: var(--shelf-filter, none);
-    pointer-events: none;
-  }
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks::before {
-    left: 12px;
-    background-image: url("shawq-awar/nav-shelf-console.png");
-  }
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks::after {
-    right: 12px;
-    background-image: url("shawq-awar/nav-shelf-archive.png");
   }
 }
-
+header.nav:has(.shawq-wordmark) .navlinks::before,
+header.nav:has(.shawq-wordmark) .navlinks::after {
+  position: absolute;
+  aspect-ratio: 128 / 48;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: var(--shelf-filter, none);
+  pointer-events: none;
+}
+header.nav:has(.shawq-wordmark) .navlinks::before {
+  left: 12px;
+  background-image: url("shawq-awar/nav-shelf-console.png");
+}
+header.nav:has(.shawq-wordmark) .navlinks::after {
+  right: 12px;
+  background-image: url("shawq-awar/nav-shelf-archive.png");
+}
+@media (max-width: 700px) {
+  .mobile-nav-ready .mobile-nav-trigger[aria-expanded="false"]::after {
+    content: "";
+    position: fixed;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    width: clamp(142px, 45vw, 204px);
+    height: 44px;
+    background:
+      url("shawq-awar/nav-shelf-console.png") left bottom / 47% auto no-repeat,
+      url("shawq-awar/nav-shelf-archive.png") right bottom / 47% auto no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  html[data-theme="dark"] .mobile-nav-ready .mobile-nav-trigger[aria-expanded="false"]::after {
+    filter: drop-shadow(0 0 1px #a7b9da) drop-shadow(0 2px 0 #080d16);
+  }
+  header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks {
+    --shelf-width: clamp(88px, 28vw, 128px);
+    padding-block-end: calc(var(--shelf-width) * .375 + 12px);
+  }
+  header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks::before,
+  header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks::after {
+    content: "";
+    bottom: 6px;
+    width: var(--shelf-width);
+  }
+}
 
 /* Keep museum cards from showing through the sticky navigation. */
 html[data-theme] header.nav:has(.shawq-wordmark) {
