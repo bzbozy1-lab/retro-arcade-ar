@@ -333,7 +333,7 @@ header.nav .navlinks {
 @media (min-width: 1440px) {
   html[data-theme] header.nav:has(.shawq-wordmark) {
     --nav-shelf-width: clamp(106px, calc(50vw - 604px), 350px);
-    background-image: url("shawq-awar/nav-section-left.png"), url("shawq-awar/nav-section-right.png") !important;
+    background-image: url("shawq-awar/nav-diorama-left.png"), url("shawq-awar/nav-diorama-right.png") !important;
     background-position: left bottom, right bottom !important;
     background-size: var(--nav-shelf-width) auto !important;
     background-repeat: no-repeat !important;
@@ -347,11 +347,11 @@ header.nav .navlinks {
     position: fixed;
     top: calc(8px + env(safe-area-inset-top, 0px));
     left: max(12px, env(safe-area-inset-left, 0px));
-    width: clamp(146px, 51vw, 240px);
+    width: min(calc(100vw - 132px), 250px);
     height: 44px;
     background:
-      url("shawq-awar/nav-section-left.png") left bottom / 49% auto no-repeat,
-      url("shawq-awar/nav-section-right.png") right bottom / 49% auto no-repeat;
+      url("shawq-awar/nav-diorama-left.png") left bottom / 49% auto no-repeat,
+      url("shawq-awar/nav-diorama-right.png") right bottom / 49% auto no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
   }
@@ -363,10 +363,10 @@ header.nav .navlinks {
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 27px;
+    height: 30px;
     background:
-      url("shawq-awar/nav-section-left.png") left bottom / min(38%, 128px) auto no-repeat,
-      url("shawq-awar/nav-section-right.png") right bottom / min(38%, 128px) auto no-repeat;
+      url("shawq-awar/nav-diorama-left.png") left bottom / min(42%, 138px) auto no-repeat,
+      url("shawq-awar/nav-diorama-right.png") right bottom / min(42%, 138px) auto no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
   }
