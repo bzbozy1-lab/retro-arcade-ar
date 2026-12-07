@@ -326,142 +326,49 @@ html[data-theme="dark"] .shawq-footer-scene .river-glints { background: #a9d3fca
   .shawq-footer-scene .river-glints { display: none; }
 }
 
-/* Museum navigation shelf. */
-header.nav:has(.shawq-wordmark) {
-  --shelf-ink: #1b2948;
-  --shelf-panel: #fff2d9;
-  --shelf-border: #d4c6ad;
-  --shelf-rule: #3955ac;
-  --shelf-shadow: #d1c1a0;
-  --shelf-hover: #ede0c7;
-  --shelf-active: #d2ed50;
+/* Museum shelf behind the existing navigation row. */
+header.nav .navlinks {
+  background: linear-gradient(90deg, transparent, #2f5bff55 20% 80%, transparent) center bottom / 100% 1px no-repeat;
 }
-html[data-theme="dark"] header.nav:has(.shawq-wordmark) {
-  --shelf-ink: #f9f0d9;
-  --shelf-panel: #242f48;
-  --shelf-border: #415371;
-  --shelf-rule: #8aa6ea;
-  --shelf-shadow: #080e18;
-  --shelf-hover: #344463;
-  --shelf-active: #d2f350;
-  --shelf-filter: drop-shadow(0 0 1px #a7b9da) drop-shadow(0 2px 0 #080d16);
-}
-header.nav:has(.shawq-wordmark) .navlinks {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 8px;
-  padding: 8px;
-  background: var(--shelf-panel);
-  border: 1px solid var(--shelf-border);
-  border-bottom: 4px solid var(--shelf-rule);
-  box-shadow: 0 4px 0 var(--shelf-shadow);
-  white-space: normal;
-  overflow: visible;
-}
-html[data-theme] header.nav:has(.shawq-wordmark) .navlinks > a {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: 44px;
-  padding: 5px 4px;
-  border: 0 !important;
-  border-radius: 0;
-  box-shadow: none !important;
-  color: var(--shelf-ink) !important;
-  text-align: center;
-  text-shadow: none;
-  transform: none;
-  font: 800 clamp(14px, 1.35vw, 19px)/1.25 Tajawal, "Segoe UI", Tahoma, sans-serif;
-}
-html[data-theme] header.nav:has(.shawq-wordmark) .navlinks > a:is(:hover, :focus-visible) {
-  background: var(--shelf-hover) !important;
-}
-html[data-theme] header.nav:has(.shawq-wordmark) .navlinks > a:is(.active, [aria-current="page"]) {
-  background: var(--shelf-active) !important;
-  color: #18251b !important;
-}
-html[data-theme] header.nav:has(.shawq-wordmark) .navlinks > a:is(.active, [aria-current="page"]):not(:focus-visible) {
-  clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 6px) calc(100% - 4px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 6px 4px);
-}
-html[data-theme] header.nav:has(.shawq-wordmark) .navlinks > a:focus-visible {
-  outline: 2px solid var(--shelf-rule);
-  outline-offset: 1px;
-}
-@media (min-width: 701px) {
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navin {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    width: min(1480px, calc(100% - 48px));
-    padding-block: 8px 10px;
-    gap: 8px 16px !important;
-  }
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navin > .brand { grid-row: 1; grid-column: 1; }
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .arcade-controls { grid-row: 1; grid-column: 2; }
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    width: 100%;
+@media (min-width: 1440px) {
+  html[data-theme] header.nav:has(.shawq-wordmark) {
+    --nav-shelf-width: clamp(106px, calc(50vw - 604px), 350px);
+    background-image: url("shawq-awar/nav-compact-left.png"), url("shawq-awar/nav-compact-right.png") !important;
+    background-position: left bottom, right bottom !important;
+    background-size: var(--nav-shelf-width) auto !important;
+    background-repeat: no-repeat !important;
+    image-rendering: pixelated;
   }
 }
-@media (min-width: 1100px) {
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks {
-    --shelf-width: clamp(128px, 17vw, 248px);
-    min-height: 121px;
-    align-content: center;
-    padding-inline: calc(var(--shelf-width) + 20px);
-  }
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks::before,
-  header.nav:has(.shawq-wordmark):not(.mobile-nav-open) .navlinks::after {
-    content: "";
-    bottom: 8px;
-    width: var(--shelf-width);
-  }
-}
-header.nav:has(.shawq-wordmark) .navlinks::before,
-header.nav:has(.shawq-wordmark) .navlinks::after {
-  position: absolute;
-  aspect-ratio: 128 / 48;
-  background: center / contain no-repeat;
-  image-rendering: pixelated;
-  filter: var(--shelf-filter, none);
-  pointer-events: none;
-}
-header.nav:has(.shawq-wordmark) .navlinks::before {
-  left: 12px;
-  background-image: url("shawq-awar/nav-shelf-console.png");
-}
-header.nav:has(.shawq-wordmark) .navlinks::after {
-  right: 12px;
-  background-image: url("shawq-awar/nav-shelf-archive.png");
-}
+
 @media (max-width: 700px) {
   .mobile-nav-ready .mobile-nav-trigger[aria-expanded="false"]::after {
     content: "";
     position: fixed;
     top: calc(8px + env(safe-area-inset-top, 0px));
     left: max(12px, env(safe-area-inset-left, 0px));
-    width: clamp(142px, 45vw, 204px);
+    width: clamp(146px, 51vw, 240px);
     height: 44px;
     background:
-      url("shawq-awar/nav-shelf-console.png") left bottom / 47% auto no-repeat,
-      url("shawq-awar/nav-shelf-archive.png") right bottom / 47% auto no-repeat;
+      url("shawq-awar/nav-compact-left.png") left bottom / 49% auto no-repeat,
+      url("shawq-awar/nav-compact-right.png") right bottom / 49% auto no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
   }
-  html[data-theme="dark"] .mobile-nav-ready .mobile-nav-trigger[aria-expanded="false"]::after {
-    filter: drop-shadow(0 0 1px #a7b9da) drop-shadow(0 2px 0 #080d16);
+  .mobile-nav-ready header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks {
+    position: relative;
+    padding-block-end: 30px;
   }
-  header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks {
-    --shelf-width: clamp(88px, 28vw, 128px);
-    padding-block-end: calc(var(--shelf-width) * .375 + 12px);
-  }
-  header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks::before,
-  header.nav.mobile-nav-open:has(.shawq-wordmark) .navlinks::after {
+  .mobile-nav-ready .nav.mobile-nav-open .navlinks::after {
     content: "";
-    bottom: 6px;
-    width: var(--shelf-width);
+    position: absolute;
+    inset: auto 0 0;
+    height: 27px;
+    background:
+      url("shawq-awar/nav-compact-left.png") left bottom / min(38%, 128px) auto no-repeat,
+      url("shawq-awar/nav-compact-right.png") right bottom / min(38%, 128px) auto no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
   }
 }
 
