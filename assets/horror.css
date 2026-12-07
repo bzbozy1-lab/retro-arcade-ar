@@ -239,3 +239,24 @@ body[data-page="horror"] #gameDialog {
   background-repeat: no-repeat;
 }
 #gameDialog .horror-scene-loop { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+body[data-page="horror"] #gameDialog:has(#gameShots:not([hidden])) {
+  width: min(660px, calc(100% - 32px));
+}
+#gameShots:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#gameShots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--h-line);
+  background: #080b10;
+}
+@media (max-width: 520px) {
+  #gameShots:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}

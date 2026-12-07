@@ -24,7 +24,17 @@ const games=[
  { "scene":"choo-choo-charles","title":"Choo-Choo Charles","type":"chase","note":"اختباء ومطاردة","summary":"تعبر جزيرة على متن قطار صغير، تجمع له قطع الغيار وتطوّر سلاحه. يمكنك النزول لاستطلاع المكان، لكن تشارلز، القطار الذي يمشي على أرجل طويلة، قد يقطع عليك طريق العودة.","img":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1766740/header.jpg","url":"https://store.steampowered.com/app/1766740/"},
  { "scene":"backrooms-escape-together","title":"Backrooms: Escape Together","type":"chase","note":"اختباء ومطاردة","summary":"تبحث مع رفاقك عن مخرج من غرف متشابهة وممرات يسهل أن تضلّوا فيها. يتبدل ترتيب الأماكن بين المحاولات، لذا يفيد أن تتبادلوا ما رأيتموه بدل أن ينطلق كل واحد في اتجاه.","img":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2141730/header.jpg","url":"https://store.steampowered.com/app/2141730/"},
  { "scene":"alien-isolation","title":"Alien: Isolation","type":"survival","note":"استكشاف ونجاة","summary":"تصل أماندا ريبلي إلى محطة سيفاستوبول بحثًا عن تسجيل قد يفسّر اختفاء أمها. وحين يلتقط كاشف الحركة إشارة، عليك أن تقرر إن كان الوقت يكفي للعبور أم أن الأفضل أن تبقى في مخبئك.","img":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg","url":"https://store.steampowered.com/app/214490/"},
- { "scene":"alone-in-the-dark","title":"Alone in the Dark: The New Nightmare","type":"survival","note":"استكشاف ونجاة","summary":"يصل إدوارد كارنبي وألين سيدراك إلى جزيرة شادو في ظروف غامضة، ويمكنك متابعة التحقيق من منظور أيٍّ منهما. يفتح المصباح طريقك عبر العتمة، ويكشف تفاصيل قد تفوتك وأنت تبحث عن مفاتيح وأدلة.","device":"ps1","img":"https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Alone%20in%20the%20Dark%20-%20The%20New%20Nightmare%20%28USA%29.png","url":"https://psxdatacenter.com/games/U/A/SLUS-01201.html"}
+ { "scene":"alone-in-the-dark","title":"Alone in the Dark: The New Nightmare","type":"survival","note":"استكشاف ونجاة","summary":"يصل إدوارد كارنبي وألين سيدراك إلى جزيرة شادو في ظروف غامضة، ويمكنك متابعة التحقيق من منظور أيٍّ منهما. يفتح المصباح طريقك عبر العتمة، ويكشف تفاصيل قد تفوتك وأنت تبحث عن مفاتيح وأدلة.","device":"ps1","img":"https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Alone%20in%20the%20Dark%20-%20The%20New%20Nightmare%20%28USA%29.png","url":"https://psxdatacenter.com/games/U/A/SLUS-01201.html"},
+ {"scene":"luigis-mansion-dark-moon","title":"Luigi's Mansion: Dark Moon","type":"chase","note":"مطاردة الأشباح وحلّ الألغاز","summary":"يحمل لويجي مكنسة بولترغست ويجول في قصور وادي إيفرشيد بحثًا عن شظايا القمر المظلم. تكشف الإضاءة أسرار الغرف وتساعده على الإمساك بالأشباح.","url":"https://nextlevelgames.com/games/luigis-mansion-dark-moon/","img":"assets/horror/screenshots/luigis-mansion-dark-moon-cover.webp","screenshots":[{"file":"luigis-mansion-dark-moon-1.webp","alt":"لويجي يواجه أشباحًا، وأسفل المشهد خريطة الغرف على شاشة 3DS"},{"file":"luigis-mansion-dark-moon-2.webp","alt":"دوامة خضراء في قصر مسكون فوق خريطة القصر"}],"device":"3ds"},
+ {"scene":"slendermans-shadow-returns","title":"Slenderman’s Shadow Returns","type":"chase","note":"مطاردة في خرائط مظلمة","summary":"تعيد اللعبة تقديم Slenderman’s Shadow بخرائط مألوفة. تستكشف الغابات والمباني وتنجز أهداف كل خريطة بينما يتعقّبك رجل طويل بلا وجه.","url":"https://store.steampowered.com/app/4670920/","img":"assets/horror/screenshots/slendermans-shadow-returns-cover.webp","screenshots":[{"file":"slendermans-shadow-returns-1.webp","alt":"غابة ليلية ومصباح يضيء جذع شجرة"},{"file":"slendermans-shadow-returns-2.webp","alt":"ممر مهجور يتسلّل إليه الضوء من السقف"}]},
+ {"scene":"sons-of-the-forest","title":"Sons Of The Forest","type":"survival","note":"بناء ونجاة على جزيرة معزولة","summary":"تصل إلى جزيرة نائية للبحث عن ملياردير مفقود. تجمع الموارد وتصنع الأدوات وتبني مأوى، وتستكشف الجزيرة وحدك أو مع رفاقك.","url":"https://store.steampowered.com/app/1326470/","img":"assets/horror/screenshots/sons-of-the-forest-cover.webp","screenshots":[{"file":"sons-of-the-forest-1.webp","alt":"جدول وشلال صغير وسط الصخور"},{"file":"sons-of-the-forest-2.webp","alt":"أشجار كثيفة على طريق داخل الجزيرة"}]},
+ {"scene":"lethal-company","title":"Lethal Company","type":"survival","note":"جمع الخردة ضمن فريق","summary":"تعمل مع طاقم يجمع الخردة من أقمار مهجورة لتلبية حصة الشركة. تساعدك أجهزة الاتصال على التنسيق بينما تحاول أنت ورفاقك العودة إلى السفينة.","url":"https://store.steampowered.com/app/1966720/","img":"assets/horror/screenshots/lethal-company-cover.webp","screenshots":[{"file":"lethal-company-1.webp","alt":"جهاز كشف محمول أثناء الاستكشاف بين الأشجار"},{"file":"lethal-company-2.webp","alt":"لاعب يحمل لافتة أمام مدخل مظلم"}]},
+ {"scene":"friday-the-13th-the-game","title":"Friday the 13th: The Game","type":"chase","note":"مطاردة في مخيم كريستال ليك","summary":"تدور المواجهة حول جيسون فورهيس ومرشدي المخيم. يبحث المرشدون عن وسيلة للهرب عبر الكبائن والغابة، فيما يتعقّبهم جيسون.","url":"https://store.steampowered.com/app/438740/","img":"assets/horror/screenshots/friday-the-13th-the-game-cover.webp","screenshots":[{"file":"friday-the-13th-the-game-1.webp","alt":"أحد مرشدي المخيم ينظر عبر نافذة الكابينة"},{"file":"friday-the-13th-the-game-2.webp","alt":"سيارة متوقفة أمام كابينة في الظلام"}]},
+ {"scene":"subliminal","title":"Subliminal","type":"psych","note":"مساحات مألوفة تتحوّل إلى متاهة","summary":"تتجوّل في مساحات مستوحاة من حكايات الباكرومز. يخفي كل مكان طرقًا وألغازًا تعتمد على الإضاءة والمنظور، حتى في الغرف التي تبدو مألوفة.","url":"https://store.steampowered.com/app/2300840/","img":"assets/horror/screenshots/subliminal-cover.webp","screenshots":[{"file":"subliminal-1.webp","alt":"مساحة ألعاب داخلية فيها منزلقات ملوّنة"},{"file":"subliminal-2.webp","alt":"ممر بإضاءة زرقاء وحمراء"}]},
+ {"scene":"halloween-the-game","title":"Halloween: The Game","type":"chase","note":"مطاردة ليلة الهالوين","summary":"في هادونفيلد عام 1978، يمكنك أن تلعب بشخصية مايكل مايرز أو تحاول الإفلات منه بشخصية أحد سكان البلدة. تفيدك أماكن الاختباء ومعرفتك بالشوارع والمنازل.","url":"https://store.steampowered.com/app/3219630/","img":"assets/horror/screenshots/halloween-the-game-cover.webp","screenshots":[{"file":"halloween-the-game-1.webp","alt":"شخصية تستكشف شارعًا ليليًا في هادونفيلد"},{"file":"halloween-the-game-2.webp","alt":"مايكل مايرز يقف أعلى درج داخل منزل"}]},
+ {"scene":"reanimal","title":"REANIMAL","type":"chase","note":"هروب وتعاون على جزيرة موحشة","summary":"يعود أخ وأخته إلى جزيرة كانت موطنهما لإنقاذ أصدقائهما المفقودين. يجتازان الممرات والأماكن المنعزلة معًا، ويتسللان بعيدًا عن المخلوقات التي تلاحقهما.","url":"https://store.steampowered.com/app/2129530/","img":"assets/horror/screenshots/reanimal-cover.webp","screenshots":[{"file":"reanimal-1.webp","alt":"شخصيتان صغيرتان أمام بوابة مستديرة داخل نفق"},{"file":"reanimal-2.webp","alt":"الشخصيتان وسط مشهد ليلي صخري"}]},
+ {"scene":"no-im-not-a-human","title":"No, I'm not a Human","type":"psych","note":"شكّ ورعب خلف باب مغلق","summary":"يلجأ الزوّار إلى باب منزلك في عالم ينهار من حولك. تتحدث إليهم وتفحص العلامات التي قد تميّز البشر عمّن يتظاهرون بأنهم بشر.","url":"https://store.steampowered.com/app/3180070/","img":"assets/horror/screenshots/no-im-not-a-human-cover.webp","screenshots":[{"file":"no-im-not-a-human-1.webp","alt":"حوار مع زائر في غرفة خافتة الإضاءة"},{"file":"no-im-not-a-human-2.webp","alt":"فحص يد إحدى الشخصيات داخل المنزل"}]},
+ {"scene":"soma","title":"SOMA","type":"psych","note":"عزلة وأسئلة عن الهوية تحت المحيط","summary":"تستكشف منشأة باثوس-2 في قاع المحيط الأطلسي. تكشف الآلات وسجلات العاملين ما حدث للمنشأة، وتطرح عليك أسئلة عن الذاكرة والهوية وأنت تبحث عن مخرج.","url":"https://store.steampowered.com/app/282140/","img":"assets/horror/screenshots/soma-cover.webp","screenshots":[{"file":"soma-1.webp","alt":"حطام ومنشآت على قاع المحيط"},{"file":"soma-2.webp","alt":"معدات وأضواء داخل منشأة باثوس-2"}]}
 ];
 const labels={psych:'رعب نفسي',survival:'رعب البقاء',chase:'مطاردة'};
 const magazineQueries={
@@ -107,10 +117,11 @@ translationLink.textContent = 'تعريب اللعبة';
 const dialogActions = dialog.querySelector('.horror-dialog-actions');
 const scene = dialog.querySelector('#gameScene');
 const sceneFrame = scene.parentElement;
+const gallery = dialog.querySelector('#gameShots');
 let currentGame;
 function updateScene() {
  const still = currentGame?.sceneImage;
- const animation = !sceneMotion.matches && currentGame?.scene;
+ const animation = !sceneMotion.matches && !currentGame?.screenshots?.length && currentGame?.scene;
  if (dialog.open && (still || animation)) {
   scene.alt = still ? currentGame.sceneAlt : '';
   scene.src = 'assets/horror/scenes/' + (still || animation + '.gif?v=clear-1');
@@ -121,12 +132,25 @@ function updateScene() {
   scene.removeAttribute('src');
  }
 }
+function updateGallery() {
+ const screenshots = currentGame?.screenshots ?? [];
+ const images = screenshots.map(({ file, alt }) => {
+  const picture = document.createElement('img');
+  picture.alt = alt;
+  picture.decoding = 'async';
+  picture.src = 'assets/horror/screenshots/' + file;
+  return picture;
+ });
+ gallery.replaceChildren(...images);
+ gallery.hidden = images.length === 0;
+}
 scene.addEventListener('error', () => {
  sceneFrame.hidden = true;
 });
 dialog.addEventListener('close', () => {
  if (dialog.open) return;
  currentGame = null;
+ updateGallery();
  updateScene();
  stopTune();
 });
@@ -169,6 +193,7 @@ for(const game of games){
   if (game.scene === 'alien-isolation') dialogActions.prepend(translationLink);
   else translationLink.remove();
   currentGame = game;
+  updateGallery();
   dialog.showModal();
   stopTune();
   if (cardTunes.has(game.scene)) {
