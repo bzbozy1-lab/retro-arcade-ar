@@ -378,3 +378,19 @@ html[data-theme] header.nav:has(.shawq-wordmark) {
 @media (prefers-reduced-motion: reduce) {
   header.nav:has(.shawq-wordmark):not(.mobile-nav-open) { transition: none; }
 }
+
+/* AWAR Studio design and development credit. */
+footer.footer .shawq-studio-credit {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 6px 12px; padding: 0 12px 12px; margin: 0;
+  color: var(--footer-ink); font-size: 13px; line-height: 1.5;
+}
+footer.footer .shawq-studio-link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px;
+  min-height: 44px; box-sizing: border-box; border: 1px solid #52643a;
+  border-radius: 6px; background: #151b16; color: #CBFF59;
+  text-decoration: none;
+}
+footer.footer .shawq-studio-link img { display: block; width: 51px; height: 32px; object-fit: contain; flex-shrink: 0; }
+footer.footer .shawq-studio-link:hover { border-color: #CBFF59; text-decoration: underline; }
+footer.footer .shawq-studio-link:focus-visible { outline: 2px solid #CBFF59; outline-offset: 2px; }
