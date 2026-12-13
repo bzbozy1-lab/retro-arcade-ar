@@ -1,0 +1,318 @@
+{
+  "scenes": {
+    "alien-isolation": {
+      "originalBytes": 840711,
+      "bytes": 80817,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "alone-in-the-dark": {
+      "originalBytes": 599552,
+      "bytes": 63518,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "amanda-the-adventurer": {
+      "originalBytes": 790864,
+      "bytes": 181656,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "at-dead-of-night": {
+      "originalBytes": 919647,
+      "bytes": 92154,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "backrooms-escape-together": {
+      "originalBytes": 882559,
+      "bytes": 201969,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "bendy-and-the-ink-machine": {
+      "originalBytes": 915925,
+      "bytes": 104171,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "bloodborne": {
+      "originalBytes": 9660255,
+      "bytes": 605730,
+      "originalSeconds": 20.5,
+      "seconds": 20.52
+    },
+    "choo-choo-charles": {
+      "originalBytes": 832719,
+      "bytes": 223543,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "dead-space": {
+      "originalBytes": 986859,
+      "bytes": 149842,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "dying-light": {
+      "originalBytes": 9760159,
+      "bytes": 2350703,
+      "originalSeconds": 28.9,
+      "seconds": 28.92
+    },
+    "fears-to-fathom": {
+      "originalBytes": 839155,
+      "bytes": 108972,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "five-nights-at-freddys": {
+      "originalBytes": 602657,
+      "bytes": 122433,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "little-nightmares-ii": {
+      "originalBytes": 4553397,
+      "bytes": 518147,
+      "originalSeconds": 18.33,
+      "seconds": 18.32
+    },
+    "little-nightmares": {
+      "originalBytes": 819885,
+      "bytes": 100958,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "outlast": {
+      "originalBytes": 942700,
+      "bytes": 133070,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "poppy-playtime": {
+      "originalBytes": 574033,
+      "bytes": 97902,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "pt": {
+      "originalBytes": 143679,
+      "bytes": 26671,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "resident-evil-2": {
+      "originalBytes": 709708,
+      "bytes": 130231,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "resident-evil-3": {
+      "originalBytes": 829810,
+      "bytes": 296203,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "resident-evil-4": {
+      "originalBytes": 807341,
+      "bytes": 104524,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "resident-evil-7": {
+      "originalBytes": 866165,
+      "bytes": 81380,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "silent-hill-2": {
+      "originalBytes": 772952,
+      "bytes": 90312,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "silent-hill-3": {
+      "originalBytes": 854955,
+      "bytes": 87868,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "the-evil-within-2": {
+      "originalBytes": 789059,
+      "bytes": 136129,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "the-quarry": {
+      "originalBytes": 644191,
+      "bytes": 100011,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    },
+    "until-dawn": {
+      "originalBytes": 675792,
+      "bytes": 146034,
+      "originalSeconds": 5.01,
+      "seconds": 5.0
+    }
+  },
+  "sounds": {
+    "alien-isolation": {
+      "originalBytes": 155107,
+      "bytes": 132955,
+      "originalSeconds": 11.024,
+      "seconds": 11.024
+    },
+    "alone-in-the-dark": {
+      "originalBytes": 1551021,
+      "bytes": 1329781,
+      "originalSeconds": 110.736,
+      "seconds": 110.736
+    },
+    "amanda-the-adventurer": {
+      "originalBytes": 1043997,
+      "bytes": 894999,
+      "originalSeconds": 74.52,
+      "seconds": 74.52
+    },
+    "at-dead-of-night": {
+      "originalBytes": 1809069,
+      "bytes": 1550777,
+      "originalSeconds": 129.168,
+      "seconds": 129.168
+    },
+    "backrooms-escape-together": {
+      "originalBytes": 730845,
+      "bytes": 626669,
+      "originalSeconds": 52.14,
+      "seconds": 52.141
+    },
+    "bendy-and-the-ink-machine": {
+      "originalBytes": 2486781,
+      "bytes": 2131635,
+      "originalSeconds": 177.576,
+      "seconds": 177.576
+    },
+    "bloodborne": {
+      "originalBytes": 4125257,
+      "bytes": 1238248,
+      "originalSeconds": 103.131,
+      "seconds": 103.131
+    },
+    "choo-choo-charles": {
+      "originalBytes": 2619165,
+      "bytes": 2245111,
+      "originalSeconds": 187.032,
+      "seconds": 187.032
+    },
+    "dead-space": {
+      "originalBytes": 3218589,
+      "bytes": 2758888,
+      "originalSeconds": 229.848,
+      "seconds": 229.848
+    },
+    "dying-light": {
+      "originalBytes": 8953730,
+      "bytes": 2686790,
+      "originalSeconds": 223.843,
+      "seconds": 223.843
+    },
+    "fears-to-fathom": {
+      "originalBytes": 1097918,
+      "bytes": 941079,
+      "originalSeconds": 78.367,
+      "seconds": 78.367
+    },
+    "five-nights-at-freddys": {
+      "originalBytes": 869277,
+      "bytes": 745160,
+      "originalSeconds": 62.04,
+      "seconds": 62.04
+    },
+    "little-nightmares": {
+      "originalBytes": 1012707,
+      "bytes": 868040,
+      "originalSeconds": 72.281,
+      "seconds": 72.281
+    },
+    "little-nightmares-ii": {
+      "originalBytes": 6171167,
+      "bytes": 1852021,
+      "originalSeconds": 154.279,
+      "seconds": 154.279
+    },
+    "outlast": {
+      "originalBytes": 1493901,
+      "bytes": 1280566,
+      "originalSeconds": 106.656,
+      "seconds": 106.656
+    },
+    "poppy-playtime": {
+      "originalBytes": 793341,
+      "bytes": 679959,
+      "originalSeconds": 56.597,
+      "seconds": 56.597
+    },
+    "pt": {
+      "originalBytes": 1966317,
+      "bytes": 1685568,
+      "originalSeconds": 140.4,
+      "seconds": 140.4
+    },
+    "resident-evil-2": {
+      "originalBytes": 2616141,
+      "bytes": 2242290,
+      "originalSeconds": 186.794,
+      "seconds": 186.794
+    },
+    "resident-evil-3": {
+      "originalBytes": 1949181,
+      "bytes": 1670522,
+      "originalSeconds": 139.154,
+      "seconds": 139.154
+    },
+    "resident-evil-4": {
+      "originalBytes": 1494692,
+      "bytes": 1446078,
+      "originalSeconds": 120.442,
+      "seconds": 120.442
+    },
+    "resident-evil-7": {
+      "originalBytes": 107180,
+      "bytes": 107180,
+      "originalSeconds": 26.712,
+      "seconds": 26.712
+    },
+    "silent-hill-2": {
+      "originalBytes": 163126,
+      "bytes": 163126,
+      "originalSeconds": 40.699,
+      "seconds": 40.699
+    },
+    "silent-hill-3": {
+      "originalBytes": 124360,
+      "bytes": 124360,
+      "originalSeconds": 31.007,
+      "seconds": 31.007
+    },
+    "the-evil-within-2": {
+      "originalBytes": 4926947,
+      "bytes": 4223103,
+      "originalSeconds": 351.852,
+      "seconds": 351.852
+    },
+    "the-quarry": {
+      "originalBytes": 1702893,
+      "bytes": 1459557,
+      "originalSeconds": 121.57,
+      "seconds": 121.57
+    },
+    "until-dawn": {
+      "originalBytes": 3876477,
+      "bytes": 3322819,
+      "originalSeconds": 276.84,
+      "seconds": 276.84
+    }
+  }
+}
