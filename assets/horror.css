@@ -260,3 +260,8 @@ body[data-page="horror"] #gameDialog:has(#gameShots:not([hidden])) {
 @media (max-width: 520px) {
   #gameShots:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Optimized scene playback; keep the existing frame and its proportions. */
+#gameDialog .horror-scene-loop[hidden], #gameDialog .horror-tune-panel[hidden], #gameDialog #gameTuneRetry[hidden] { display: none; }
+#gameDialog .horror-tune-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 4px 0; color: var(--h-muted); font-size: .85rem; }
+#gameDialog #gameVideo { background: #080b10; }

@@ -98,7 +98,7 @@
   interacted=true;enabled=!!value;stop();
   if(!enabled){stopEntry();pendingNavigation=null;}
   try{localStorage.setItem('carto-sound',enabled?'on':'off')}catch(e){}
-  paint();await schedule(enabled?'enable':'disable',true);
+  paint();if(document.body?.dataset.page==='horror')document.dispatchEvent?.(new Event('carto:audio-setting'));await schedule(enabled?'enable':'disable',true);
   window.CartoToast?.(enabled?'تم تشغيل المؤثرات الصوتية':'تم إيقاف المؤثرات الصوتية');
  }
  function createToggle(){const button=document.createElement('button');button.type='button';button.className='arcade-sound control-switch';return button}
@@ -114,7 +114,8 @@
   const navigation=pendingNavigation;
   pendingNavigation=null;
   if(navigation&&navigation.expires>Date.now())schedule(navigation.cue);
-  playEntry();
+  if(document.body?.dataset.page==='horror'&&(event.target.closest?.('[data-details]')||document.querySelector?.('#gameDialog[open]'))){entryPlayed=true;stopEntry();}
+  else playEntry();
   document.dispatchEvent(new Event('carto:audio-gesture'));
  }
  document.addEventListener('pointerdown',event=>{
@@ -125,6 +126,7 @@
  },{capture:true,passive:true});
  document.addEventListener('keydown',activateAudio,{capture:true});
  document.addEventListener('click',activateAudio,{capture:true,passive:true});
+ document.addEventListener('carto:horror-details-open',()=>{entryPlayed=true;stopEntry();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopEntry();}});
  window.addEventListener?.('pagehide',()=>{stop();stopEntry();pendingNavigation=null;});
  document.addEventListener('click',async event=>{

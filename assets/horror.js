@@ -77,61 +77,162 @@ const cardTunes = new Set([
  'dying-light',
 ]);
 const replacedTunes = new Set(['little-nightmares-ii', 'resident-evil-4']);
-const preparedTunes = new Map();
-let activeTune;
-
+// Only the intended game may preload media; visible cards do not download audio.
+let preparedTune = null, activeTune = null, preparedPoster = null;
+let activeKey = '', pausedByVisibility = false, tuneRequest = 0;
+const optimized = 'assets/horror/optimized/';
+function originalTune(key) {
+ const folder = quickTunes.has(key) ? 'quick/' : '';
+ return 'assets/horror/sounds/' + folder + key + '.mp3' + (replacedTunes.has(key) ? '?v=horror-audio-3' : '');
+}
+function soundEnabled() {
+ return window.CartoAudio?.enabled === true;
+}
+function releaseAudio(audio) {
+ if (!audio) return;
+ audio.pause();
+ audio.removeAttribute('src');
+ audio.load();
+}
 function prepareTune(key, preload = 'metadata') {
- if (!window.CartoAudio?.enabled || document.hidden) return;
- let audio = preparedTunes.get(key);
- if (!audio || audio.error) {
-  audio = new Audio();
+ if (!soundEnabled() || document.hidden) return null;
+ if (preparedTune?.key !== key || preparedTune?.audio.error) {
+  if (preparedTune?.audio !== activeTune) releaseAudio(preparedTune?.audio);
+  const audio = new Audio();
   audio.preload = preload;
-  const folder = quickTunes.has(key) ? 'quick/' : '';
-  const version = replacedTunes.has(key) ? '?v=horror-audio-3' : '';
-  audio.src = 'assets/horror/sounds/' + folder + key + '.mp3' + version;
-  preparedTunes.set(key, audio);
- } else if (preload === 'auto') {
-  audio.preload = 'auto';
- }
- return audio;
+  audio.loop = true;
+  audio.src = optimized + key + '.mp3';
+  preparedTune = { key, audio };
+ } else if (preload === 'auto') preparedTune.audio.preload = 'auto';
+ return preparedTune.audio;
 }
-
+function setTuneStatus(text = '', retry = false) {
+ tuneStatus.textContent = text;
+ tuneRetry.hidden = !retry;
+ tunePanel.hidden = !text && !retry;
+}
 function stopTune() {
- if (!activeTune) return;
- activeTune.pause();
- if (activeTune.currentTime > 0) activeTune.currentTime = 0;
- activeTune = null;
+ tuneRequest++;
+ pausedByVisibility = false;
+ if (activeTune) {
+  const old = activeTune;
+  activeTune = null;
+  activeKey = '';
+  old.pause();
+  try { old.currentTime = 0; } catch (_) {}
+  if (preparedTune?.audio !== old) releaseAudio(old);
+ }
+ setTuneStatus();
 }
-
-const tuneObserver = 'IntersectionObserver' in window && !navigator.connection?.saveData
- ? new IntersectionObserver((entries, observer) => {
-  for (const entry of entries) {
-   if (entry.isIntersecting && prepareTune(entry.target.dataset.tune)) observer.unobserve(entry.target);
-  }
- }, { rootMargin: '160px 0px' })
- : null;
+function startTune(key) {
+ stopTune();
+ if (!soundEnabled() || document.hidden) return;
+ const player = prepareTune(key, 'auto');
+ if (!player) return;
+ activeTune = player;
+ activeKey = key;
+ const request = ++tuneRequest;
+ let fallback = player.dataset.fallback === 'yes';
+ const current = () => dialog.open && activeTune === player && activeKey === key && tuneRequest === request;
+ const play = () => {
+  if (!current() || !soundEnabled() || document.hidden) return;
+  setTuneStatus('جارٍ تشغيل صوت اللعبة…');
+  player.play().catch(error => {
+   if (!current() || error.name === 'AbortError') return;
+   if (player.error && !fallback) { useFallback(); return; }
+   setTuneStatus('تعذر تشغيل الصوت تلقائيًا.', true);
+  });
+ };
+ const useFallback = () => {
+  if (!current() || fallback) { if (current()) setTuneStatus('تعذر تحميل صوت اللعبة.', true); return; }
+  fallback = true;
+  player.dataset.fallback = 'yes';
+  player.src = originalTune(key);
+  play();
+ };
+ player.onplaying = () => { if (current()) setTuneStatus(); };
+ player.onwaiting = () => { if (current() && !player.paused && !document.hidden) setTuneStatus('جارٍ تخزين الصوت مؤقتًا…'); };
+ player.onstalled = () => { if (current() && player.readyState < 3 && !player.paused) setTuneStatus('جارٍ استكمال تحميل الصوت…'); };
+ player.onerror = useFallback;
+ play();
+}
+function warmGame(game, withSound = true) {
+ if (navigator.connection?.saveData || document.hidden) return;
+ if (withSound && cardTunes.has(game.scene)) prepareTune(game.scene);
+ if (!game.sceneImage && !game.screenshots?.length && preparedPoster?.key !== game.scene) {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = optimized + game.scene + '.webp';
+  preparedPoster = { key: game.scene, image };
+ }
+}
 const translationLink = document.createElement('a');
 translationLink.className = 'horror-more';
 translationLink.href = 'translation.html?id=alien-isolation';
 translationLink.textContent = 'تعريب اللعبة';
 const dialogActions = dialog.querySelector('.horror-dialog-actions');
 const scene = dialog.querySelector('#gameScene');
+const video = dialog.querySelector('#gameVideo');
 const sceneFrame = scene.parentElement;
 const gallery = dialog.querySelector('#gameShots');
+const tunePanel = dialog.querySelector('#gameTunePanel');
+const tuneStatus = dialog.querySelector('#gameTuneStatus');
+const tuneRetry = dialog.querySelector('#gameTuneRetry');
 let currentGame;
+let displayedScene = '';
+function clearScene() {
+ displayedScene = '';
+ video.pause();
+ video.removeAttribute('src');
+ video.removeAttribute('poster');
+ video.load();
+ video.hidden = true;
+ scene.hidden = true;
+ scene.alt = '';
+ scene.removeAttribute('src');
+ sceneFrame.hidden = true;
+}
 function updateScene() {
  const still = currentGame?.sceneImage;
- const animation = !sceneMotion.matches && !currentGame?.screenshots?.length && currentGame?.scene;
- if (dialog.open && (still || animation)) {
-  scene.alt = still ? currentGame.sceneAlt : '';
-  scene.src = 'assets/horror/scenes/' + (still || animation + '.gif?v=clear-1');
-  sceneFrame.hidden = false;
- } else {
-  sceneFrame.hidden = true;
-  scene.alt = '';
-  scene.removeAttribute('src');
+ const animation = !currentGame?.screenshots?.length && currentGame?.scene;
+ if (!dialog.open || (!still && !animation)) { clearScene(); return; }
+ const mode = still ? 'still' : sceneMotion.matches ? 'poster' : 'video';
+ const key = currentGame.scene;
+ if (displayedScene === key + ':' + mode) return;
+ clearScene();
+ displayedScene = key + ':' + mode;
+ sceneFrame.hidden = false;
+ if (mode !== 'video') {
+  scene.alt = still ? currentGame.sceneAlt : 'مشهد من ' + currentGame.title;
+  scene.src = still ? 'assets/horror/scenes/' + still : optimized + key + '.webp';
+  scene.hidden = false;
+  return;
  }
+ // A small poster appears before frames arrive; video keeps original timing.
+ video.poster = optimized + key + '.webp';
+ video.src = optimized + key + '.mp4';
+ video.muted = true;
+ video.hidden = false;
+ video.play().catch(error => {
+  if (error.name !== 'AbortError' && dialog.open && currentGame?.scene === key && !video.hidden && displayedScene.endsWith(':video')) {
+   scene.src = video.poster;
+   scene.hidden = false;
+   video.hidden = true;
+  }
+ });
 }
+video.addEventListener('error', () => {
+ if (!dialog.open || !currentGame || video.hidden || !video.error || !displayedScene.endsWith(':video')) return;
+ // Original GIF is only a fallback for a device that cannot decode the optimized video.
+ const key = currentGame.scene;
+ video.hidden = true;
+ video.pause();
+ scene.src = 'assets/horror/scenes/' + key + '.gif?v=clear-1';
+ scene.hidden = false;
+});
+tuneRetry.addEventListener('click', () => {
+ if (currentGame && cardTunes.has(currentGame.scene)) startTune(currentGame.scene);
+});
 function updateGallery() {
  const screenshots = currentGame?.screenshots ?? [];
  const images = screenshots.map(({ file, alt }) => {
@@ -145,7 +246,7 @@ function updateGallery() {
  gallery.hidden = images.length === 0;
 }
 scene.addEventListener('error', () => {
- sceneFrame.hidden = true;
+ if (!scene.hidden) sceneFrame.hidden = true;
 });
 dialog.addEventListener('close', () => {
  if (dialog.open) return;
@@ -153,9 +254,25 @@ dialog.addEventListener('close', () => {
  updateGallery();
  updateScene();
  stopTune();
+ releaseAudio(preparedTune?.audio);
+ preparedTune = null;
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopTune(); });
-window.addEventListener('pagehide', stopTune);
+document.addEventListener('visibilitychange', () => {
+ if (document.hidden) {
+  pausedByVisibility = !!activeTune && !activeTune.paused;
+  activeTune?.pause();
+  video.pause();
+ } else if (dialog.open && currentGame) {
+  if (pausedByVisibility && soundEnabled() && activeTune) activeTune.play().catch(() => setTuneStatus('اضغط لاستئناف الصوت.', true));
+  pausedByVisibility = false;
+  if (!video.hidden) video.play().catch(() => {});
+ }
+});
+window.addEventListener('pagehide', () => { stopTune(); clearScene(); releaseAudio(preparedTune?.audio); preparedTune = null; });
+document.addEventListener('carto:audio-setting', () => {
+ if (!soundEnabled()) { stopTune(); releaseAudio(preparedTune?.audio); preparedTune = null; }
+ else if (dialog.open && currentGame && cardTunes.has(currentGame.scene)) startTune(currentGame.scene);
+});
 document.addEventListener('click', event => {
  if (event.target.closest('.arcade-sound')) {
   queueMicrotask(() => { if (!window.CartoAudio?.enabled) stopTune(); });
@@ -174,16 +291,9 @@ for(const game of games){
  const button=card.querySelector('[data-details]');button.dataset.details=game.title;
  button.dataset.device=game.device||'unknown';
  button.setAttribute('aria-label','تفاصيل '+game.title);
- if (cardTunes.has(game.scene)) {
-  button.dataset.tune = game.scene;
-  tuneObserver?.observe(button);
-  button.addEventListener('pointerenter', event => {
-   if (event.pointerType === 'mouse' && !navigator.connection?.saveData) prepareTune(game.scene, 'auto');
-  });
-  button.addEventListener('focus', () => {
-   if (!navigator.connection?.saveData) prepareTune(game.scene, 'auto');
-  });
- }
+ button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') warmGame(game); });
+ button.addEventListener('focus', () => warmGame(game));
+ button.addEventListener('pointerdown', () => warmGame(game));
  button.addEventListener('click',()=>{
   dialog.querySelector('#gameTitle').textContent=game.title;
   dialog.querySelector('#gameSummary').textContent=game.summary;
@@ -195,11 +305,9 @@ for(const game of games){
   currentGame = game;
   updateGallery();
   dialog.showModal();
-  stopTune();
-  if (cardTunes.has(game.scene)) {
-   activeTune = prepareTune(game.scene, 'auto');
-   activeTune?.play().catch(() => {});
-  }
+  document.dispatchEvent(new Event('carto:horror-details-open'));
+  if (cardTunes.has(game.scene)) startTune(game.scene);
+  else stopTune();
   updateScene();
   dialog.dispatchEvent(new Event('carto:game-details-open'));
  });
