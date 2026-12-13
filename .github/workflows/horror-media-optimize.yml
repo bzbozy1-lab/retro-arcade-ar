@@ -1,0 +1,29 @@
+name: Optimize original horror media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/horror-media-optimize.yml'
+      - 'scripts/optimize-horror-media.py'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Encode and verify complete source durations
+        run: python3 scripts/optimize-horror-media.py
+      - name: Commit verified assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/horror/optimized
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate optimized horror scenes and soundtracks"
+            git push origin HEAD:main
+          fi
