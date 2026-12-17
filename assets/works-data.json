@@ -188,6 +188,26 @@
         "اختر English (US) كلغة نظام PS3 في إعدادات RPCS3، ثم شغّل نسخة القرص. تظهر العربية عند استخدام خانة English.",
         "للاسترجاع، أغلق RPCS3 وأعد الملفات من النسخة الاحتياطية. أعد الاسم global.pak.edat للملف الذي أُعيدت تسميته، واحذف global.pak المعرّب من مجلد التحديث فقط إذا لم يكن موجودًا قبل التركيب."
       ],
+      "screenshots": [
+        {
+          "src": "assets/translation-previews/adventure-time-menu.webp",
+          "width": 1920, "height": 1040,
+          "caption": "القائمة الرئيسية",
+          "alt": "خيارات بدء اللعب والإعدادات والإضافات بالعربية"
+        },
+        {
+          "src": "assets/translation-previews/adventure-time-dialogue.webp",
+          "width": 1920, "height": 1036,
+          "caption": "الحوار أثناء اللعب",
+          "alt": "حوار السيد كب كيك مع مارسيلين بالعربية"
+        },
+        {
+          "src": "assets/translation-previews/adventure-time-save.webp",
+          "width": 1920, "height": 1021,
+          "caption": "اختيار ملف الحفظ",
+          "alt": "شاشة اختيار ملف الحفظ وبدء لعبة جديدة بالعربية"
+        }
+      ],
       "sources": [
         {
           "label": "خط Arabixel Adventure من ArabianDev، ترخيص CC BY 4.0",
