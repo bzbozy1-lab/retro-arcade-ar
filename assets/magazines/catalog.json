@@ -958,6 +958,144 @@
         }
       ],
       "pageImages": "assets/magazines/pages/v2/computer-games-45/pages.json"
+    },
+    {
+      "id": "computer-games-part-1",
+      "title": "ألعاب الكمبيوتر — الجزء الأول — Jurassic Park",
+      "category": "general",
+      "pages": 88,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-part-1.webp",
+      "bytes": 40763851,
+      "originalBytes": 43072517,
+      "sourceFilename": "AlaabAlcomputtar_SA_1995-06.pdf",
+      "rotationNormalized": false,
+      "sha256": "e07d498237f4c5960a4ac9e779782e51e7e30a38c9c0443b224114736b0075ad",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-part-1/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "7ad9af87aaa8f0a0c90eaadd1a6e176c430a77e57b42c2c527c00e53c2cf2556"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-part-1/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 8000000,
+          "sha256": "25ab39689abdf9e1b6fe58f0c64c14d46af9f97fdf4097835d01d1b270c7ddbc"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-part-1/chunk-003.bin",
+          "offset": 16000000,
+          "bytes": 8000000,
+          "sha256": "5746a9af86ab3a289e83549a4106af81677013178c49b0930e8a735b3816be1e"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-part-1/chunk-004.bin",
+          "offset": 24000000,
+          "bytes": 8000000,
+          "sha256": "c7ba96e371d36df7e80a13772c2aed908cdad0b479274d675b5cd57080412048"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-part-1/chunk-005.bin",
+          "offset": 32000000,
+          "bytes": 8000000,
+          "sha256": "e3f3c6a00b470820003493221c0ceebd4deba60ad652a462022f40561a1b360d"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-part-1/chunk-006.bin",
+          "offset": 40000000,
+          "bytes": 763851,
+          "sha256": "3a1a09ceee99381e051b3e3a0a8c31b4e4434f49293ce1239a91b38b115df5d1"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-part-1/pages.json"
+    },
+    {
+      "id": "computer-games-2",
+      "title": "ألعاب الكمبيوتر — العدد 2 — تعلم حركات الساموراي",
+      "category": "general",
+      "pages": 80,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-2.webp",
+      "bytes": 48615688,
+      "originalBytes": 86413788,
+      "sourceFilename": "AlaabAlcomputtar_SA_2.pdf",
+      "rotationNormalized": false,
+      "sha256": "5ab3bcf1b1651650c74852c56ed6a8f8973bd53d8ea84ef4d0ec6b69b983a60e",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "aa963f195a9cf48870322894049daf2f4918282aa5b856702604d8819fdf8cd3"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 8000000,
+          "sha256": "2ef0599ac3839019ead587af50d14784c21fa4beae2bae1a0f872706d2fde23b"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-003.bin",
+          "offset": 16000000,
+          "bytes": 8000000,
+          "sha256": "54b018fb4bbfcf4313e3b78db0a18251050b8f0429727ffbd15e7205fbebfbd8"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-004.bin",
+          "offset": 24000000,
+          "bytes": 8000000,
+          "sha256": "6798fde7a08ccdc1f65418678ca41cf55b50a542a874e489567fdfbcef6d7583"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-005.bin",
+          "offset": 32000000,
+          "bytes": 8000000,
+          "sha256": "f25e69aa50bc78cf79efc4e949c45a329c7e179d02b4214c15c493248c564fbd"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-006.bin",
+          "offset": 40000000,
+          "bytes": 8000000,
+          "sha256": "49d18bc52f29ef6ac44d4fdbdd0fde182bf0c453aa4a6222787f0629036bfb36"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-2/chunk-007.bin",
+          "offset": 48000000,
+          "bytes": 615688,
+          "sha256": "afbc7de8db8817371095eef706c2652de7d61164cb50596d5c4d8bb7e9ad1d8e"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-2/pages.json"
+    },
+    {
+      "id": "computer-games-16-dreamcast",
+      "title": "ألعاب الكمبيوتر — دريم كاست — ملحق العدد 16، فبراير 1999",
+      "category": "specials",
+      "pages": 16,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-16-dreamcast.webp",
+      "bytes": 8902702,
+      "originalBytes": 367634868,
+      "sourceFilename": "ملحقات جهاز الدريم كاست.pdf",
+      "rotationNormalized": false,
+      "sha256": "d53929373f86abe170330f7d1a7d732494537743f59c147cf96a75f48686fb82",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-16-dreamcast/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "decc270eff87d7f637990bea57d7f30ce38c4b000ec086d17b372fc0b529ca2c"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-16-dreamcast/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 902702,
+          "sha256": "99190f08fa947e904c02a70f56dda2b76a1aac4fafe157aafec5cb28525b4cbe"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-16-dreamcast/pages.json"
     }
   ]
 }
