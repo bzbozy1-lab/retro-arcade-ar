@@ -4,7 +4,7 @@ vm.runInNewContext(fs.readFileSync('assets/magazine-entry-audio.js','utf8'),{Aud
 const event=(toggle=false)=>({target:{closest:()=>null},composedPath:()=>toggle?[{matches:()=>true}]:[]}),tick=()=>new Promise(r=>setImmediate(r));
 test('magazine clip stays unloaded when muted, plays once after explicit enabling, and mute/hide/pagehide stop it',async()=>{const x=setup();assert.equal(x.clips.length,0);x.events.pointerdown?.(event());assert.equal(x.clips.length,0);x.state.enabled=true;x.events.click(event(true));await tick();assert.equal(x.clips.length,1);assert.equal(x.clips[0].calls,1);assert.equal(x.clips[0].loop,false);x.events.pointerdown?.(event());assert.equal(x.clips[0].calls,1);x.state.enabled=false;x.events.click(event(true));assert.equal(x.clips[0].pauses,1);assert.equal(x.clips[0].currentTime,0);x.doc.hidden=true;x.events.visibilitychange();x.pageEvents.pagehide();assert.equal(x.clips[0].pauses,3);});
 test('enabled audio retries denied autoplay on a gesture and respects mute',async()=>{const x=setup(true,true);await tick();assert.equal(x.clips[0].calls,1);x.events.pointerdown?.(event(true));assert.equal(x.clips[0].calls,1);x.events['carto:audio-gesture']();await tick();assert.equal(x.clips[0].calls,2);x.state.enabled=false;x.events.click(event(true));x.events['carto:audio-gesture']();assert.equal(x.clips[0].calls,2);});
-test('the audio-only asset and loader are scoped to the magazine library, with no user-data writes',()=>{const bytes=fs.readFileSync('assets/sounds/quick/magazine-entry.m4a');assert(bytes.length<60000);assert(bytes.includes(Buffer.from('mp4a')));assert(!bytes.includes(Buffer.from('avc1')));const html=fs.readFileSync('magazines.html','utf8');assert(html.includes('assets/magazine-entry-audio.js?v=quick-audio-1'));assert(html.indexOf('assets/audio.js')<html.indexOf('assets/magazine-entry-audio.js'));for(const p of ['index.html','sakhr.html'])assert(!fs.readFileSync(p,'utf8').includes('magazine-entry-audio.js'));assert(!fs.readFileSync('assets/magazine-entry-audio.js','utf8').includes('localStorage'));});
+test('the audio-only asset and loader are scoped to the magazine library, with no user-data writes',()=>{const bytes=fs.readFileSync('assets/sounds/quick/magazine-entry.m4a');assert(bytes.length<60000);assert(bytes.includes(Buffer.from('mp4a')));assert(!bytes.includes(Buffer.from('avc1')));const html=fs.readFileSync('magazines.html','utf8');assert(html.includes('assets/magazine-entry-audio.js?v=return-audio-1'));assert(html.indexOf('assets/audio.js')<html.indexOf('assets/magazine-entry-audio.js'));for(const p of ['index.html','sakhr.html'])assert(!fs.readFileSync(p,'utf8').includes('magazine-entry-audio.js'));assert(!fs.readFileSync('assets/magazine-entry-audio.js','utf8').includes('localStorage'));});
 
 test('reader cue waits for a valid issue, uses a separate audio asset, and plays once',async()=>{
  const x=setup(true,false,true);
@@ -39,4 +39,16 @@ test('slow media startup remains pending until playback can begin',async()=>{
  await tick();
  x.events['carto:audio-gesture']();
  assert.equal(x.clips[0].calls,1);
+});
+
+test('returning from the inline reader replays the library cue once, and never overrides mute',async()=>{
+ const x=setup(true);await tick();assert.equal(x.clips[0].calls,1);
+ x.events['carto:magazine-reader-enter']();assert.equal(x.clips[0].pauses,1);
+ x.events['carto:audio-gesture']();await tick();assert.equal(x.clips[0].calls,1);
+ x.events['carto:magazine-library-return']();await tick();assert.equal(x.clips[0].calls,2);
+ x.events['carto:magazine-library-return']();await tick();assert.equal(x.clips[0].calls,2);
+ x.events['carto:magazine-reader-enter']();x.state.enabled=false;x.events['carto:magazine-library-return']();await tick();assert.equal(x.clips[0].calls,2);
+ const scene=fs.readFileSync('assets/magazine-folio-scene.mjs','utf8');
+ assert(!scene.includes('reader-cue-toggle'));
+ assert(scene.includes("new Event('carto:magazine-library-return')"));
 });

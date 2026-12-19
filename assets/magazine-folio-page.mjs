@@ -6,7 +6,7 @@ async function enhance(){
  const host=get('folio-host'),grid=get('magazineShelf'),count=get('magazineCount'),search=get('magazineSearch'),sort=get('magazineSort'),saved=get('magazineSavedFilter'),summary=get('librarySummary'),status=get('libraryStatus');
  const categories=[...document.querySelectorAll('[data-mag-category]')];
  search.value=new URLSearchParams(location.search).get('q')?.trim()||'';
- const [catalog,{mountFolio}]=await Promise.all([loadCatalog(),import('./magazine-folio-scene.mjs?v=tools-1')]);
+ const [catalog,{mountFolio}]=await Promise.all([loadCatalog(),import('./magazine-folio-scene.mjs?v=return-audio-1')]);
  if(!catalog.length)throw Error('No magazine editions');
  const stage=await mountFolio(host);
  const items=catalog.map(x=>({...x,searchText:normalize(x.title+' '+x.id+' '+x.sourceFilename)}));
