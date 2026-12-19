@@ -519,3 +519,41 @@ dialog.reader-desk{height:100dvh;width:100vw}
  .reader-head-actions .reader-exit,.reader-download,.reader-tool-toggle{font-size:12px;min-height:38px;padding-inline:7px}
  .reader-extra{inset:110px 12px auto;width:auto;max-height:calc(100dvh - 172px)}
 }
+
+/* The selected issue, its save action, and the lower shelf have separate lanes. */
+:host{
+ --folio-tile-inline:clamp(92px,7vw,112px);
+ --folio-tile-block:calc(var(--folio-tile-inline) * 1.29);
+ --folio-shelf-floor:54px;
+ --folio-shelf-lane:calc(var(--folio-tile-block) + 17px);
+ --folio-shelf-clearance:55px;
+ height:clamp(744px,80svh,920px);
+}
+#stage{inset:104px 0 calc(var(--folio-shelf-floor) + var(--folio-shelf-lane) + var(--folio-shelf-clearance))}
+#rack{bottom:var(--folio-shelf-floor);height:var(--folio-shelf-lane);min-height:0;padding:7px 0 3px}
+#rack #books .spine{
+ width:var(--folio-tile-inline);height:var(--folio-tile-block);aspect-ratio:auto;
+ border-radius:4px 5px 3px 3px;
+}
+#rack #books .folio-face{grid-template-rows:minmax(0,1fr) 42px}
+#rack #books .folio-panel{padding:3px 5px}
+#rack #books .folio-label{font-size:clamp(11px,1.05vw,14px)!important}
+.ledge{bottom:19px}
+@media(max-width:820px){
+ :host{
+  --folio-tile-inline:clamp(72px,19.8vw,83px);
+  --folio-shelf-floor:42px;
+  --folio-shelf-clearance:39px;
+  height:clamp(625px,calc(100svh - 147px),760px);
+ }
+ #stage{inset-block-start:99px}
+ #book{top:42%}
+ #rack #books .folio-face{grid-template-rows:minmax(0,1fr) 35px}
+ #rack #books .folio-label{font-size:11px!important}
+ .ledge{bottom:16px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ :host{height:635px;--folio-tile-inline:88px;--folio-shelf-floor:44px;--folio-shelf-clearance:43px}
+ #stage{inset-block-start:89px}
+ #book{height:175px;top:42%}
+}
