@@ -766,6 +766,198 @@
         }
       ],
       "pageImages": "assets/magazines/pages/v2/resident-evil-issue5/pages.json"
+    },
+    {
+      "id": "computer-games-10",
+      "title": "ألعاب الكمبيوتر — العدد 10 — العالم المفقود",
+      "category": "general",
+      "pages": 41,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-10.webp",
+      "bytes": 11924747,
+      "originalBytes": 11924747,
+      "sourceFilename": "AlaabAlcomputtar_SA_10.pdf",
+      "rotationNormalized": false,
+      "sha256": "b3b43d4c8ffb9590917bf626f7fe3c1227996513e69a1bc5394b83db5a6b9087",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-10/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "d9636a6ad6d342871ac97a91f2b884733e50623fe239c7aa2776d438fb50bdee"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-10/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 3924747,
+          "sha256": "50136688956b63b320d4acbb2fa70457eb45611e8ecc40cd2dde2a157f826cd7"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-10/pages.json"
+    },
+    {
+      "id": "computer-games-13",
+      "title": "ألعاب الكمبيوتر — العدد 13 — ننجا ظلال الظلام",
+      "category": "general",
+      "pages": 80,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-13.webp",
+      "bytes": 19332253,
+      "originalBytes": 19332253,
+      "sourceFilename": "AlaabAlcomputtar_SA_13.pdf",
+      "rotationNormalized": false,
+      "sha256": "bdd4244b82077c2879b8edf03d6633a028e41b968d67ca36aac3de1a96fe7f3f",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-13/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "bfbef80c29392bd9d728e97eadef2ed04e57e268c1ae8bc62bccb345925d4181"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-13/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 8000000,
+          "sha256": "7e0545d3148a3ed10a862ec369ff9bf061a95c04c14805d9922ee7cf7b7acbc9"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-13/chunk-003.bin",
+          "offset": 16000000,
+          "bytes": 3332253,
+          "sha256": "b70cf6ddd3818f0548a5f506aed672df84ad43dfdb1dc478fde14cd9c6dc1945"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-13/pages.json"
+    },
+    {
+      "id": "computer-games-23",
+      "title": "ألعاب الكمبيوتر — العدد 23 — داينو كرايسيس",
+      "category": "general",
+      "pages": 49,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-23.webp",
+      "bytes": 14785908,
+      "originalBytes": 14785908,
+      "sourceFilename": "AlaabAlcomputtar_SA_23.pdf",
+      "rotationNormalized": false,
+      "sha256": "4d3c1212ff27c89b1c2308849a7f31827cbb8250a7806bce9465b8e36040c34a",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-23/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "3d376d5bce5ee3853121244f049c8734971d980c9bbed2d5a7d51dc7a0fc0550"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-23/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 6785908,
+          "sha256": "292370cc7e750144c585d0d422d7a3a0aac5a97107f7b62b4e54be105822356e"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-23/pages.json"
+    },
+    {
+      "id": "computer-games-27",
+      "title": "ألعاب الكمبيوتر — العدد 27 — جران توريزمو 2",
+      "category": "general",
+      "pages": 100,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-27.webp",
+      "bytes": 21710180,
+      "originalBytes": 21710180,
+      "sourceFilename": "AlaabAlcomputtar_SA_27.pdf",
+      "rotationNormalized": false,
+      "sha256": "efc4bde28a48d75b0571fafa16a7dae16f8533d9acbeda8ffa3b126a853397ce",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-27/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "b80ce0fe4305db5636aacd1555d9f859ecdb4a1e00ff0a7fb168a0157dec3e83"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-27/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 8000000,
+          "sha256": "cb755d93cec0f49d161438852aae3b8ce69f241ddaeedf4fc690e384b69c2c45"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-27/chunk-003.bin",
+          "offset": 16000000,
+          "bytes": 5710180,
+          "sha256": "a0590bae16b9b55e912c6355f52e19e32994c1573ff5692a49614795951f0ea2"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-27/pages.json"
+    },
+    {
+      "id": "computer-games-30",
+      "title": "ألعاب الكمبيوتر — العدد 30 — بيرفكت دارك",
+      "category": "general",
+      "pages": 49,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-30.webp",
+      "bytes": 15036995,
+      "originalBytes": 15036995,
+      "sourceFilename": "AlaabAlcomputtar_SA_30.pdf",
+      "rotationNormalized": false,
+      "sha256": "764b4bfe5296a4944d7f259a8dabfe1eda5176e9fb39b3c3d1620949eafd43ea",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-30/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "37c519b4dd5e9c12edc3239c7211b42bc118b34bb282d23dd934378e1125e8c8"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-30/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 7036995,
+          "sha256": "c1fd1569da6cae1da9fd6499657038f10f5407428c3ca3e5cf63dc379f9b0d44"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-30/pages.json"
+    },
+    {
+      "id": "computer-games-45",
+      "title": "ألعاب الكمبيوتر — العدد 45 — روبوكوب",
+      "category": "general",
+      "pages": 92,
+      "file": null,
+      "cover": "assets/magazines/covers/computer-games-45.webp",
+      "bytes": 25053771,
+      "originalBytes": 25053771,
+      "sourceFilename": "AlaabAlcomputtar_SA_45.pdf",
+      "rotationNormalized": false,
+      "sha256": "8cc4884a8a9367ddee10ea771900b9980abdd6745f0ee73fc6770768b75f249e",
+      "chunks": [
+        {
+          "file": "assets/magazines/pdf/computer-games-45/chunk-001.bin",
+          "offset": 0,
+          "bytes": 8000000,
+          "sha256": "582b2af051eea764de776fab018032cb36cf8bae5704671a8350cae08917caae"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-45/chunk-002.bin",
+          "offset": 8000000,
+          "bytes": 8000000,
+          "sha256": "e21db7b5196d879d70195e683d33814d786da750ee9346484386975d65784a8a"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-45/chunk-003.bin",
+          "offset": 16000000,
+          "bytes": 8000000,
+          "sha256": "d15b3ed95017d2ff608daa24e1e4d83103fae2689369099bb04aa3e48b83bbc5"
+        },
+        {
+          "file": "assets/magazines/pdf/computer-games-45/chunk-004.bin",
+          "offset": 24000000,
+          "bytes": 1053771,
+          "sha256": "664dcf1131e24d2771f0ce47a69ad4796c966f88e894d5dc2b6995aecb9a99c7"
+        }
+      ],
+      "pageImages": "assets/magazines/pages/v2/computer-games-45/pages.json"
     }
   ]
 }
