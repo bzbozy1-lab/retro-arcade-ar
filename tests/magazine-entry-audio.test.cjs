@@ -15,7 +15,7 @@ test('reader cue waits for a valid issue, uses a separate audio asset, and plays
  assert.equal(x.clips[0].src,'assets/sounds/magazine-open.m4a');
  x.events.pointerdown?.(event());
  assert.equal(x.clips[0].calls,1);
- assert.match(fs.readFileSync('reader.html','utf8'),/magazine-entry-audio\.js[^>]+data-reader-cue/);
+ assert.match(fs.readFileSync('assets/magazine-folio-scene.mjs','utf8'),/new Audio\('assets\/sounds\/magazine-open\.m4a'\)/);assert.doesNotMatch(fs.readFileSync('reader.html','utf8'),/data-reader-cue/);
 });
 
 test('blocked reader autoplay offers a manual button and retries via its own button',async()=>{

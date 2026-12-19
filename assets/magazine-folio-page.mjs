@@ -1,3 +1,4 @@
+import {parseReaderLink} from './magazine-reader-link.mjs?v=tools-1';
 import {KEY,loadCatalog,latestBookmark,normalize,readState,updateState} from './magazine-state.mjs?v=bookmarks-1';
 
 async function enhance(){
@@ -5,7 +6,7 @@ async function enhance(){
  const host=get('folio-host'),grid=get('magazineShelf'),count=get('magazineCount'),search=get('magazineSearch'),sort=get('magazineSort'),saved=get('magazineSavedFilter'),summary=get('librarySummary'),status=get('libraryStatus');
  const categories=[...document.querySelectorAll('[data-mag-category]')];
  search.value=new URLSearchParams(location.search).get('q')?.trim()||'';
- const [catalog,{mountFolio}]=await Promise.all([loadCatalog(),import('./magazine-folio-scene.mjs?v=folio-1')]);
+ const [catalog,{mountFolio}]=await Promise.all([loadCatalog(),import('./magazine-folio-scene.mjs?v=tools-1')]);
  if(!catalog.length)throw Error('No magazine editions');
  const stage=await mountFolio(host);
  const items=catalog.map(x=>({...x,searchText:normalize(x.title+' '+x.id+' '+x.sourceFilename)}));
@@ -43,6 +44,14 @@ async function enhance(){
  });
  window.addEventListener('storage',e=>{if(e.key===KEY)render()});
  drawn='initial';render();
+ const deep=parseReaderLink(location.search);
+ if(deep){
+  if(!stage.openIssue(deep.id,deep.page)){
+   if(search.value){search.value='';render()}
+   if(!stage.openIssue(deep.id,deep.page))report('لم نجد هذا العدد في المكتبة.');
+  }
+  host.addEventListener('shawq-reader-close',()=>{const clean=new URL(location.href);clean.searchParams.delete('id');clean.searchParams.delete('page');history.replaceState(history.state,'',clean)},{once:true});
+ }
  const scene=document.querySelector('.press-main');
  const motion=matchMedia('(prefers-reduced-motion: no-preference) and (any-pointer: fine)');
  let x=0,y=0,tx=0,ty=0,raf=0,last=0;

@@ -488,3 +488,34 @@ dialog.reader-desk{height:100dvh;width:100vw}
 }
 @media(min-width:821px) and (min-height:680px){:host{height:clamp(535px,calc(100svh - 407px),820px)}}
 @media(max-width:480px){#preview{gap:7px;padding-inline:10px;font-size:clamp(12px,3.55vw,14px);white-space:nowrap}}
+
+/* The single reader owns download, sharing, zoom and the original opening cue. */
+.reader-head-actions{display:flex;align-items:center;gap:7px;flex:none}
+.reader-head-actions .reader-exit,.reader-download,.reader-tool-toggle{
+ min-height:42px;padding:0 11px;border-radius:5px;white-space:nowrap;font:700 13px/1.15 FolioTajawal,Tajawal,Tahoma,sans-serif;
+}
+.reader-download{display:flex;align-items:center;gap:5px;background:#c8f31d;color:#162019;border:1px solid #e2f789;box-shadow:0 2px 0 #071216}
+.reader-download:not(:disabled):hover{background:#e1fa81}
+.reader-download:disabled{opacity:.6;cursor:wait}
+.reader-tool-toggle{border:1px solid #96b1bf62;background:#172a3b;color:#f8f1e3}
+.reader-tool-toggle:hover,.reader-tool-toggle[aria-expanded=true]{border-color:#c8f31d;color:#e4f6b5}
+.reader-extra{position:absolute;z-index:14;inset:clamp(62px,11dvh,114px) auto auto clamp(13px,4vw,56px);width:min(100% - 26px,330px);margin:0;padding:14px;display:grid;gap:7px;max-height:calc(100dvh - 160px);overflow:auto;border:1px solid #648195;border-radius:8px;background:#132537;color:#f8f1e3;box-shadow:0 12px 35px #030b13b5;text-align:start}
+.reader-extra[hidden]{display:none}
+.reader-extra h3{margin:0 0 4px;font:400 23px/1.05 FolioLalezar,Lalezar,Tahoma,sans-serif}
+.reader-extra-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.reader-extra>button{text-align:start}
+.reader-extra label{display:grid;gap:3px;font-size:12px}
+.reader-extra input{width:100%;min-height:38px;padding:5px 8px;border-radius:4px;color:#f8f1e3;background:#0f1e2d;border:1px solid #7b94a7}
+#reader-tool-status{margin:3px 0 0;font-size:12px;color:#e7f9b9;min-height:0}
+#reader-tool-status:empty{display:none}
+#reader-download-status{position:absolute;z-index:13;inset:auto clamp(12px,3vw,40px) 77px auto;max-width:calc(100% - 24px);margin:0;padding:8px 12px;border:1px solid #6f875a;background:#162b32;color:#ecf9c9;border-radius:5px;font:700 13px/1.2 FolioTajawal,Tajawal,Tahoma,sans-serif;pointer-events:none}
+.reader-footer:has(.reader-picker){justify-content:center}
+.reader-tools .reader-tool{min-width:38px}
+@media(max-width:740px){
+ .reader-head{flex-wrap:wrap;gap:6px;align-content:start}
+ .reader-head-text{width:100%}
+ .reader-head-actions{gap:5px;width:100%}
+ .reader-head-actions .reader-exit{margin-inline-start:auto}
+ .reader-head-actions .reader-exit,.reader-download,.reader-tool-toggle{font-size:12px;min-height:38px;padding-inline:7px}
+ .reader-extra{inset:110px 12px auto;width:auto;max-height:calc(100dvh - 172px)}
+}

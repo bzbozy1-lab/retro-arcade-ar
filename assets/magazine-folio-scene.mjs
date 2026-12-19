@@ -1,9 +1,10 @@
-import {readState,updateState,openingPage,issueURL} from './magazine-state.mjs?v=bookmarks-1';
+import {readState,updateState,openingPage} from './magazine-state.mjs?v=bookmarks-1';
+import {libraryReaderHref} from './magazine-reader-link.mjs?v=tools-1';
 import {openImageDocument} from './reader-images.mjs?v=folio-1';
-const markup="<div class=\"folio-scene\"><main><header><span class=\"press-stamp\">مكتبة المجلات العربية</span>\n<nav><button id=\"shelfMode\" aria-pressed=\"true\">الرف</button><button id=\"galleryMode\" aria-pressed=\"false\">المعرض</button></nav>\n<div class=\"counter\" dir=\"ltr\"><b id=\"number\"></b> / <span id=\"issue-total\">28</span> <i></i></div></header>\n<div id=\"empty-rack\" hidden><b>لم نجد إصدارًا مطابقًا</b><span>غيّر البحث أو اختر تصنيفًا آخر.</span></div><section id=\"stage\" aria-label=\"استعراض الإصدارات\">\n<div id=\"single\"><div class=\"title\" aria-live=\"polite\"><small id=\"category\"></small><h1 id=\"nameText\"></h1><div id=\"edition\"></div></div>\n<button id=\"book\" aria-label=\"معاينة الغلاف\"><img id=\"cover\" alt=\"\"></button>\n<button id=\"keepIssue\" type=\"button\" aria-pressed=\"false\" aria-label=\"احفظ العدد للقراءة\">\n <svg viewBox=\"0 0 16 18\" width=\"13\" height=\"15\" aria-hidden=\"true\"><path d=\"M4 2.5h8c.7 0 1.25.55 1.25 1.25V16L8 12.5 2.75 16V3.75C2.75 3.05 3.3 2.5 4 2.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg><span>احفظ العدد</span>\n</button>\n<div class=\"info\"><div id=\"count\"></div><button class=\"primary\" id=\"preview\">معاينة العدد <span>↖</span></button></div></div>\n<div id=\"gallery\" hidden aria-describedby=\"dragHelp\"><div id=\"row\"></div><button id=\"caption\"></button><div id=\"dragHelp\">اسحب يمينًا أو يسارًا لتصفّح الأغلفة</div></div>\n</section>\n\n<div id=\"rack\" aria-label=\"رف الإصدارات، اسحب يمينًا أو يسارًا\"><div id=\"books\"></div></div><div class=\"ledge\" aria-hidden=\"true\"><svg class=\"folio-deck\" viewBox=\"0 0 1080 54\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><defs>\n <linearGradient id=\"folioTop\" x2=\"0\" y2=\"1\"><stop stop-color=\"#677582\"/><stop offset=\"1\" stop-color=\"#293e4d\"/></linearGradient>\n <linearGradient id=\"folioBase\" x2=\"0\" y2=\"1\"><stop stop-color=\"#354857\"/><stop offset=\".11\" stop-color=\"#142433\"/><stop offset=\".68\" stop-color=\"#182939\"/><stop offset=\"1\" stop-color=\"#091321\"/></linearGradient>\n <pattern id=\"folioTicks\" width=\"14\" height=\"9\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 1v5M7 1v2\" stroke=\"#8ba7ad\" stroke-width=\"1\" opacity=\".45\"/></pattern>\n </defs><path d=\"M35 1H1045L1079 17H1Z\" fill=\"url(#folioTop)\" stroke=\"#a2aeb044\"/>\n <path d=\"M55 5H1025L1040 13H40Z\" fill=\"#0c1724\" opacity=\".86\"/><path d=\"M53 8H1027\" stroke=\"#223a44\" stroke-width=\"2\"/>\n <path d=\"M1 17H1079V41L1065 52H15L1 42Z\" fill=\"url(#folioBase)\" stroke=\"#233d4d\"/>\n <path d=\"M24 19H1056\" stroke=\"#c6d9d158\"/><path d=\"M16 48H1064\" stroke=\"#09121c\" stroke-width=\"2\"/>\n <path d=\"M45 30H106L114 41H35Z M974 30H1035L1045 41H966Z\" fill=\"#0b1422\" stroke=\"#40535f\"/>\n <path d=\"M144 29H442V38H144Z M638 29H936V38H638Z\" fill=\"url(#folioTicks)\"/>\n <path d=\"M54 35h34m905 0h34\" stroke=\"#b1ce7f\" stroke-width=\"2\" opacity=\".8\"/>\n <circle cx=\"24\" cy=\"35\" r=\"2\" fill=\"#7d929b\"/><circle cx=\"1056\" cy=\"35\" r=\"2\" fill=\"#7d929b\"/>\n </svg><div class=\"folio-index-plate\">فهرس المجلات <b id=\"index-total\" dir=\"ltr\">01—28</b></div></div>\n</main>\n<dialog class=\"reader-desk\" aria-labelledby=\"read-title\" dir=\"rtl\">\n<div class=\"reader-light\" aria-hidden=\"true\"></div>\n<div class=\"reader-layout\">\n  <header class=\"reader-head\">\n    <div class=\"reader-head-text\"><small id=\"reader-kicker\">مكتبة المجلات العربية</small><h2 id=\"read-title\"></h2></div>\n    <button type=\"button\" id=\"read-close\" class=\"reader-exit\"><span aria-hidden=\"true\">×</span> العودة للأرشيف</button>\n  </header>\n  <div class=\"reader-viewport\" id=\"reader-viewport\">\n    <div class=\"reader-centre\">\n      <div class=\"reader-book\" id=\"reader-book\" hidden role=\"group\" aria-label=\"صفحات المجلة\">\n        <div class=\"reader-leaf reader-leaf--right\" style=\"grid-column:-2;grid-row:1\"><img id=\"read-right\" alt=\"\" draggable=\"false\"></div>\n        <div class=\"reader-leaf reader-leaf--left\" style=\"grid-column:1;grid-row:1\"><img id=\"read-left\" alt=\"\" draggable=\"false\"></div>\n      </div>\n      <div class=\"folio-catalog\" id=\"reader-catalog\" hidden>\n        <img id=\"front\" alt=\"\" draggable=\"false\">\n        <div class=\"catalog-copy\"><h3 class=\"catalog-title\" id=\"full\"></h3><p id=\"meta\"></p><a class=\"primary\" id=\"catalog-link\" href=\"magazines.html\">افتح القارئ الكامل ↖</a></div>\n      </div>\n    </div><p id=\"reader-message\" role=\"status\"></p>\n  </div>\n  <footer class=\"reader-footer\" id=\"reader-controls\" hidden aria-label=\"أدوات القراءة\">\n    <div class=\"reader-tools\">\n      <button class=\"reader-tool\" id=\"read-prev\" aria-label=\"الصفحة السابقة\">السابق <span aria-hidden=\"true\">→</span></button>\n      <select class=\"reader-picker\" id=\"read-jump\" aria-label=\"الانتقال إلى صفحة\"></select>\n      <button class=\"reader-tool read-advance\" id=\"read-next\" aria-label=\"الصفحة التالية\"><span aria-hidden=\"true\">←</span> التالي</button>\n    </div>\n    <div class=\"reader-tools\" aria-label=\"تكبير الصفحات\">\n      <button class=\"reader-tool\" id=\"read-zoom-in\" aria-label=\"تكبير الصفحة\">+</button><span class=\"reader-zoom-value\" id=\"read-zoom\" dir=\"ltr\">100%</span><button class=\"reader-tool\" id=\"read-zoom-out\" aria-label=\"تصغير الصفحة\">−</button>\n    </div>\n    <a class=\"reader-origin\" href=\"reader.html\" id=\"reader-origin\" target=\"_top\">أدوات القراءة الكاملة ↗</a>\n    <button type=\"button\" class=\"reader-tool\" id=\"folio-bookmark\" aria-pressed=\"false\">علامة الصفحة</button><span id=\"read-status\" class=\"reader-sr\" role=\"status\" aria-live=\"polite\"></span>\n  </footer>\n</div>\n</dialog></div>";
+const markup="<div class=\"folio-scene\"><main><header><span class=\"press-stamp\">مكتبة المجلات العربية</span>\n<nav><button id=\"shelfMode\" aria-pressed=\"true\">الرف</button><button id=\"galleryMode\" aria-pressed=\"false\">المعرض</button></nav>\n<div class=\"counter\" dir=\"ltr\"><b id=\"number\"></b> / <span id=\"issue-total\">28</span> <i></i></div></header>\n<div id=\"empty-rack\" hidden><b>لم نجد إصدارًا مطابقًا</b><span>غيّر البحث أو اختر تصنيفًا آخر.</span></div><section id=\"stage\" aria-label=\"استعراض الإصدارات\">\n<div id=\"single\"><div class=\"title\" aria-live=\"polite\"><small id=\"category\"></small><h1 id=\"nameText\"></h1><div id=\"edition\"></div></div>\n<button id=\"book\" aria-label=\"معاينة الغلاف\"><img id=\"cover\" alt=\"\"></button>\n<button id=\"keepIssue\" type=\"button\" aria-pressed=\"false\" aria-label=\"احفظ العدد للقراءة\">\n <svg viewBox=\"0 0 16 18\" width=\"13\" height=\"15\" aria-hidden=\"true\"><path d=\"M4 2.5h8c.7 0 1.25.55 1.25 1.25V16L8 12.5 2.75 16V3.75C2.75 3.05 3.3 2.5 4 2.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg><span>احفظ العدد</span>\n</button>\n<div class=\"info\"><div id=\"count\"></div><button class=\"primary\" id=\"preview\">معاينة العدد <span>↖</span></button></div></div>\n<div id=\"gallery\" hidden aria-describedby=\"dragHelp\"><div id=\"row\"></div><button id=\"caption\"></button><div id=\"dragHelp\">اسحب يمينًا أو يسارًا لتصفّح الأغلفة</div></div>\n</section>\n\n<div id=\"rack\" aria-label=\"رف الإصدارات، اسحب يمينًا أو يسارًا\"><div id=\"books\"></div></div><div class=\"ledge\" aria-hidden=\"true\"><svg class=\"folio-deck\" viewBox=\"0 0 1080 54\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><defs>\n <linearGradient id=\"folioTop\" x2=\"0\" y2=\"1\"><stop stop-color=\"#677582\"/><stop offset=\"1\" stop-color=\"#293e4d\"/></linearGradient>\n <linearGradient id=\"folioBase\" x2=\"0\" y2=\"1\"><stop stop-color=\"#354857\"/><stop offset=\".11\" stop-color=\"#142433\"/><stop offset=\".68\" stop-color=\"#182939\"/><stop offset=\"1\" stop-color=\"#091321\"/></linearGradient>\n <pattern id=\"folioTicks\" width=\"14\" height=\"9\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 1v5M7 1v2\" stroke=\"#8ba7ad\" stroke-width=\"1\" opacity=\".45\"/></pattern>\n </defs><path d=\"M35 1H1045L1079 17H1Z\" fill=\"url(#folioTop)\" stroke=\"#a2aeb044\"/>\n <path d=\"M55 5H1025L1040 13H40Z\" fill=\"#0c1724\" opacity=\".86\"/><path d=\"M53 8H1027\" stroke=\"#223a44\" stroke-width=\"2\"/>\n <path d=\"M1 17H1079V41L1065 52H15L1 42Z\" fill=\"url(#folioBase)\" stroke=\"#233d4d\"/>\n <path d=\"M24 19H1056\" stroke=\"#c6d9d158\"/><path d=\"M16 48H1064\" stroke=\"#09121c\" stroke-width=\"2\"/>\n <path d=\"M45 30H106L114 41H35Z M974 30H1035L1045 41H966Z\" fill=\"#0b1422\" stroke=\"#40535f\"/>\n <path d=\"M144 29H442V38H144Z M638 29H936V38H638Z\" fill=\"url(#folioTicks)\"/>\n <path d=\"M54 35h34m905 0h34\" stroke=\"#b1ce7f\" stroke-width=\"2\" opacity=\".8\"/>\n <circle cx=\"24\" cy=\"35\" r=\"2\" fill=\"#7d929b\"/><circle cx=\"1056\" cy=\"35\" r=\"2\" fill=\"#7d929b\"/>\n </svg><div class=\"folio-index-plate\">فهرس المجلات <b id=\"index-total\" dir=\"ltr\">01—28</b></div></div>\n</main>\n<dialog class=\"reader-desk\" aria-labelledby=\"read-title\" dir=\"rtl\">\n<div class=\"reader-light\" aria-hidden=\"true\"></div>\n<div class=\"reader-layout\">\n  <header class=\"reader-head\">\n    <div class=\"reader-head-text\"><small id=\"reader-kicker\">مكتبة المجلات العربية</small><h2 id=\"read-title\"></h2></div>\n    <div class=\"reader-head-actions\">\n <button id=\"folio-download\" class=\"reader-download\" type=\"button\">تنزيل <b dir=\"ltr\">PDF</b></button>\n <button id=\"reader-tools-toggle\" class=\"reader-tool-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"reader-extra\">أدوات القراءة</button>\n <button type=\"button\" id=\"read-close\" class=\"reader-exit\"><span aria-hidden=\"true\">×</span> العودة للأرشيف</button></div>\n  </header>\n  <div class=\"reader-viewport\" id=\"reader-viewport\">\n    <div class=\"reader-centre\">\n      <div class=\"reader-book\" id=\"reader-book\" hidden role=\"group\" aria-label=\"صفحات المجلة\">\n        <div class=\"reader-leaf reader-leaf--right\" style=\"grid-column:-2;grid-row:1\"><img id=\"read-right\" alt=\"\" draggable=\"false\"></div>\n        <div class=\"reader-leaf reader-leaf--left\" style=\"grid-column:1;grid-row:1\"><img id=\"read-left\" alt=\"\" draggable=\"false\"></div>\n      </div>\n      <div class=\"folio-catalog\" id=\"reader-catalog\" hidden>\n        <img id=\"front\" alt=\"\" draggable=\"false\">\n        <div class=\"catalog-copy\"><h3 class=\"catalog-title\" id=\"full\"></h3><p id=\"meta\"></p></div>\n      </div>\n    </div><p id=\"reader-message\" role=\"status\"></p>\n  </div>\n  <footer class=\"reader-footer\" id=\"reader-controls\" hidden aria-label=\"أدوات القراءة\">\n    <div class=\"reader-tools\">\n      <button class=\"reader-tool\" id=\"read-prev\" aria-label=\"الصفحة السابقة\">السابق <span aria-hidden=\"true\">→</span></button>\n      <select class=\"reader-picker\" id=\"read-jump\" aria-label=\"الانتقال إلى صفحة\"></select>\n      <button class=\"reader-tool read-advance\" id=\"read-next\" aria-label=\"الصفحة التالية\"><span aria-hidden=\"true\">←</span> التالي</button>\n    </div>\n    \n    \n    <span id=\"read-status\" class=\"reader-sr\" role=\"status\" aria-live=\"polite\"></span>\n  </footer>\n</div><section id=\"reader-extra\" class=\"reader-extra\" aria-labelledby=\"reader-extra-title\" hidden>\n <h3 id=\"reader-extra-title\">أدوات القراءة</h3>\n <div class=\"reader-extra-row\"><span>تكبير الصفحات</span><div class=\"reader-tools\">\n  <button class=\"reader-tool\" id=\"read-zoom-in\" type=\"button\" aria-label=\"تكبير الصفحة\">+</button><span class=\"reader-zoom-value\" id=\"read-zoom\" dir=\"ltr\">100%</span><button class=\"reader-tool\" id=\"read-zoom-out\" type=\"button\" aria-label=\"تصغير الصفحة\">−</button>\n </div></div>\n <button id=\"folio-bookmark\" class=\"reader-tool\" type=\"button\" aria-pressed=\"false\">علامة الصفحة</button>\n <button id=\"reader-share\" class=\"reader-tool\" type=\"button\">مشاركة رابط الصفحة</button>\n <label id=\"reader-share-fallback\" hidden>رابط الصفحة<input id=\"reader-share-url\" readonly dir=\"ltr\" inputmode=\"url\"></label>\n <button id=\"reader-cue-toggle\" class=\"reader-tool\" type=\"button\" aria-pressed=\"false\">تشغيل موسيقى القارئ</button>\n <p id=\"reader-tool-status\" role=\"status\" aria-live=\"polite\"></p>\n </section>\n <p id=\"reader-download-status\" role=\"status\" aria-live=\"polite\" hidden></p>\n</dialog></div>";
 const slots=new Map([["sakhr-ax170", 0], ["sakhr-windows", 1], ["resident-evil-3", 2], ["dino-crisis-1", 3], ["dino-crisis-2", 4], ["resident-evil-2", 5], ["resident-evil-4-ps2", 6], ["silent-hill-3", 7], ["silent-hill-1", 8], ["final-fantasy-7-part2", 9], ["final-fantasy-8", 10], ["final-fantasy-9", 11], ["mortal-kombat-film", 12], ["tekken-final-fantasy-7", 13], ["san-andreas", 14], ["collection-3", 15], ["collection-5", 16], ["yakuza", 17], ["resident-evil-issue5", 18], ["computer-games-10", 19], ["computer-games-13", 20], ["computer-games-23", 21], ["computer-games-27", 22], ["computer-games-30", 23], ["computer-games-45", 24], ["computer-games-part-1", 25], ["computer-games-2", 26], ["computer-games-16-dreamcast", 27]]);
 export async function mountFolio(host){
- const shadow=host.attachShadow({mode:'open'}), link=document.createElement('link');link.rel='stylesheet';link.href='assets/magazine-folio-scene.css?v=folio-1';
+ const shadow=host.attachShadow({mode:'open'}), link=document.createElement('link');link.rel='stylesheet';link.href='assets/magazine-folio-scene.css?v=tools-1';
  const loaded=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});
  shadow.append(link);const template=document.createElement('template');template.innerHTML=markup;shadow.append(template.content);await loaded;
  let current=0;const issues=[];
@@ -390,6 +391,70 @@ const compact=matchMedia('(max-width:740px),(max-aspect-ratio:1/1)'), quiet=matc
 let count=0, imageDoc=null, issue=null, inside=false, pageLinks=new Map(); const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const easing='cubic-bezier(.22,.72,.22,1)';
 let index=2,page=2, zoom=1, busy=false, closing=false, source=null, focusReturn=null, cardAnim=null, foldAnim=null, lastFocus=null, serial=0, gesture=null, abortFold=null;
+const extra=by('reader-extra'), toolsButton=by('reader-tools-toggle'), pdfButton=by('folio-download'), cueButton=by('reader-cue-toggle');
+const downloads=new Set();
+let cue=null,openedCue=false,allowCue=false,cueTicket=0;
+function toolStatus(value){by('reader-tool-status').textContent=value}
+function downloadStatus(value){const status=by('reader-download-status');status.hidden=!value;status.textContent=value}
+function tools(on,restore=false){
+ extra.hidden=!on;toolsButton.setAttribute('aria-expanded',String(on));
+ if(restore)toolsButton.focus({preventScroll:true});
+ else if(on)extra.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+}
+toolsButton.onclick=()=>tools(extra.hidden,!extra.hidden);
+modal.addEventListener('click',event=>{if(!extra.hidden&&!extra.contains(event.target)&&event.target!==toolsButton&&!toolsButton.contains(event.target))tools(false)});
+function showCue(playing){cueButton.setAttribute('aria-pressed',String(playing));cueButton.textContent=playing?'إيقاف موسيقى القارئ':openedCue?'إعادة موسيقى القارئ':'تشغيل موسيقى القارئ'}
+function stopCue(){
+ cueTicket++;if(cue){cue.pause();cue.currentTime=0}
+ showCue(false);
+}
+async function playCue(manual=false){
+ if(!allowCue||!modal.open||document.hidden||window.CartoAudio?.enabled===false||(!manual&&openedCue)||cue&&!cue.paused)return;
+ if(!cue){
+  cue=new Audio('assets/sounds/magazine-open.m4a');cue.preload='none';cue.volume=.65;cue.loop=false;
+  cue.addEventListener('ended',()=>showCue(false));
+ }
+ const token=++cueTicket;
+ try{
+  await cue.play();
+  if(token!==cueTicket)return;
+  if(!allowCue||!modal.open||document.hidden||window.CartoAudio?.enabled===false){stopCue();return}
+  document.getElementById('magazineEntryAudio')?.pause();
+  openedCue=true;showCue(true);
+ }catch(e){if(token===cueTicket){showCue(false);if(manual)toolStatus('تعذر تشغيل الموسيقى. جرّب مرة أخرى.');}}
+}
+cueButton.onclick=()=>{
+ if(window.CartoAudio?.enabled===false){toolStatus('صوت الموقع مغلق. فعّله من قائمة الموقع أولًا.');return}
+ if(cue&&!cue.paused)stopCue();else{toolStatus('');playCue(true)}
+};
+document.addEventListener('carto:audio-gesture',()=>{if(modal.open)playCue()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCue()});
+window.addEventListener('pagehide',stopCue);
+document.addEventListener('click',ev=>{if(ev.composedPath().some(x=>x.matches?.('.arcade-sound'))&&window.CartoAudio?.enabled===false)stopCue()});
+pdfButton.onclick=async()=>{
+ if(!issue||downloads.has(issue.id))return;
+ const full=issue;
+ const status=value=>{if(modal.open&&issue?.id===full.id)downloadStatus(value)};
+ downloads.add(full.id);pdfButton.disabled=true;status('جارٍ تجهيز نسخة PDF…');
+ try{
+  const {downloadIssue}=await import('./magazine-range.mjs?v=reader-fast-1');
+  const blob=await downloadIssue(full,(loaded,total)=>status('جارٍ تنزيل PDF… '+Math.round(loaded/total*100)+'٪'));
+  const address=URL.createObjectURL(blob), anchor=document.createElement('a');
+  anchor.href=address;anchor.download=full.id+'.pdf';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(address),90000);
+  status('بدأ تنزيل نسخة PDF.');
+ }catch{status('تعذر تنزيل الملف. تحقق من الاتصال وجرّب مرة أخرى.');}
+ finally{downloads.delete(full.id);if(issue?.id===full.id)pdfButton.disabled=false}
+};
+by('reader-share').onclick=async()=>{
+ if(!issue)return;
+ const url=new URL(libraryReaderHref({id:issue.id,page}),location.href).href,title=issue.title;
+ try{
+  if(navigator.share){await navigator.share({title,url});return}
+  await navigator.clipboard.writeText(url);toolStatus('نُسخ رابط الصفحة.');return;
+ }catch(e){if(e.name==='AbortError')return;}
+ const field=by('reader-share-url');by('reader-share-fallback').hidden=false;field.value=url;field.focus();field.select();toolStatus('انسخ رابط الصفحة من الحقل الظاهر.');
+};
+
 const arab=new Intl.NumberFormat('ar-SA');
 const n=x=>arab.format(x);
 function imageAt(node,p){
@@ -424,7 +489,7 @@ function mark(){
  spread.classList.toggle('is-first',page===1);
  spread.classList.toggle('is-last',page>=count);
  by('read-status').textContent=page===1?'غلاف المجلة':'صفحة '+n(page)+' من '+n(count);
- by('reader-origin').href=issueURL(issue.id,page); setBookmark();
+ setBookmark();
 }
 function setImages(){
  imageAt(right,page);imageAt(left,page>1?page+1:0);mark();
@@ -457,7 +522,7 @@ async function turn(target){
  busy=true;
  const run=serial;
  say('جارٍ تحميل الصفحة…');
- try{await prep([old,old+1,target,target+1]);}catch{if(run===serial){busy=false;say('تعذر تحميل الصفحة. أعد المحاولة أو افتح القارئ الكامل.')}return;}
+ try{await prep([old,old+1,target,target+1]);}catch{if(run===serial){busy=false;say('تعذر تحميل الصفحة. أعد المحاولة أو نزّل نسخة PDF.')}return;}
  if(run!==serial||!modal.open||closing)return;
  say('');
  if(quiet.matches){page=target;setImages();busy=false;trim();return}
@@ -504,21 +569,24 @@ function fly(from,to,url,duration,dismiss=false){
  ],{duration,easing,fill:'both'});
  return {a,leaf};
 }
-async function open(el,i){
+async function open(el,i,explicitPage=null){
  if(modal.open)return;
  const run=++serial;index=i;closing=false;focusReturn=el;lastFocus=el;
  source=sourceFor(el,i);
  const from=r(source);
  issue=issues[i][8];count=issue.pages;inside=false;
- const {title,cover:url}=issue, link=by('catalog-link');
- const openPage=openingPage(readState(),issue.id,count);
- link.href=issueURL(issue.id,openPage);link.target='_self';
+ const {title,cover:url}=issue;
+ const openPage=openingPage(readState(),issue.id,count,explicitPage);
+ page=openPage;tools(false);toolStatus('');downloadStatus('');
+ by('reader-share-fallback').hidden=true;
+ by('folio-download').disabled=downloads.has(issue.id);
+ by('read-zoom-in').disabled=by('read-zoom-out').disabled=by('folio-bookmark').disabled=true;
  by('reader-kicker').textContent='مكتبة المجلات العربية';
  by('read-title').textContent=title;
  by('full').textContent=title;by('meta').textContent=n(count)+' صفحة';by('front').src=url;by('front').alt='غلاف '+title;
  spread.hidden=true;catalog.hidden=false;menu.hidden=true;say('');
  modal.classList.remove('is-lit','is-ready');
- modal.showModal();
+ modal.showModal();openedCue=false;allowCue=true;playCue();
  const coverCard=by('front');
  if(!quiet.matches){
   cardAnim=fly(from,r(coverCard),url,420);
@@ -529,17 +597,17 @@ async function open(el,i){
  if(cardAnim){cardAnim.leaf.remove();cardAnim=null}
  say('جارٍ فتح العدد…');
  let loaded;
- try{loaded=await openImageDocument(issue);}catch{if(serial===run){say('يمكنك متابعة قراءة هذا العدد في القارئ الكامل.')}return;}
+ try{loaded=await openImageDocument(issue);}catch{if(serial===run){say('تعذر فتح الصفحات. أعد المحاولة أو نزّل نسخة PDF من الزر بالأعلى.')}return;}
  if(serial!==run||closing||!modal.open){await loaded.destroy();return}
  imageDoc=loaded;page=posPair(openPage);inside=true;
- try{await prep([page,page+1,2]);}catch{if(serial===run){inside=false;say('تعذر تحميل الصفحات هنا. افتح القارئ الكامل.')}return;}
+ try{await prep([page,page+1,2]);}catch{if(serial===run){inside=false;say('تعذر تحميل الصفحات. يمكنك تنزيل نسخة PDF.')}return;}
  if(serial!==run||closing||!modal.open)return;
  say('');spread.hidden=false;catalog.hidden=true;menu.hidden=false;
- selectOptions();setImages();setZoom(1);trim();
+ by('folio-bookmark').disabled=false;selectOptions();setImages();setZoom(1);trim();
  const isReader=true;
  const anchor=compact.matches?artBox():left.parentElement;
  const to=r(anchor);
- if(!quiet.matches&&openPage===1&&count>1){
+ if(!quiet.matches&&explicitPage===null&&openPage===1&&count>1){
   page=2;setImages();
   const hinge=document.createElement('div');hinge.className='reader-cover-hinge';hinge.setAttribute('aria-hidden','true');
   Object.assign(hinge.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
@@ -552,7 +620,7 @@ async function open(el,i){
 }
 async function close(){
  if(!modal.open||closing)return;
- closing=true;++serial;cancelFold();
+ closing=true;++serial;cancelFold();allowCue=false;stopCue();tools(false);
  if(cardAnim){cardAnim.a.cancel();cardAnim.leaf.remove();cardAnim=null}
  const from=r(inside?(compact.matches?artBox():left.parentElement):by('front'));
  const to=r(source);
@@ -565,7 +633,7 @@ async function close(){
  if(cardAnim){cardAnim.leaf.remove();cardAnim=null}
  modal.close();closing=false;inside=false;const doc=imageDoc;imageDoc=null;doc?.destroy();for(const url of pageLinks.values())URL.revokeObjectURL(url);pageLinks.clear();host.dispatchEvent(new Event('shawq-reader-close'));
 }
-modal.addEventListener('cancel',e=>{e.preventDefault();close()});
+modal.addEventListener('cancel',e=>{e.preventDefault();if(!extra.hidden){tools(false,true);return}close()});
 modal.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})});
 quit.onclick=close;
 prev.onclick=()=>step(-1);next.onclick=()=>step(1);
@@ -573,7 +641,7 @@ select.onchange=()=>{if(busy)select.value=String(page);else turn(Number(select.v
 by('read-zoom-in').onclick=()=>setZoom(zoom+.25);
 by('read-zoom-out').onclick=()=>setZoom(zoom-.25);
 modal.addEventListener('keydown',e=>{
- if(!inside||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target===select)return;
+ if(!inside||!extra.hidden||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target===select||e.target.matches('input,textarea'))return;
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?1:-1)}
 });
 view.addEventListener('pointerdown',e=>{
@@ -585,7 +653,7 @@ view.addEventListener('pointerup',e=>{
  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx>0?1:-1);
 });
-compact.addEventListener('change',async()=>{if(!modal.open||!inside)return;cancelFold();page=posPair(page);try{await prep([page,page+1]);if(!modal.open||!inside)return;selectOptions();setImages();setZoom(1)}catch{say('تعذر تحميل الصفحة هنا. افتح القارئ الكامل.')}});
+compact.addEventListener('change',async()=>{if(!modal.open||!inside)return;cancelFold();page=posPair(page);try{await prep([page,page+1]);if(!modal.open||!inside)return;selectOptions();setImages();setZoom(1)}catch{say('تعذر تحميل الصفحة. أعد المحاولة أو نزّل نسخة PDF.')}});
 new ResizeObserver(()=>readSize()).observe(view);
 return open;
 })();
@@ -601,5 +669,5 @@ function setIssues(items){
  if(!issues.length){host.dispatchEvent(new Event('shawq-selection'));return}
  buildShelf();decorateShelf();current=Math.max(0,issues.findIndex(x=>x[4]===last));paintIssue(current);focusBy(current);requestAnimationFrame(()=>{centerRack(current);positionKeep()});
 }
-return {setIssues, paintFavorite, current:()=>issues[current]?.[4]??null};
+return {setIssues,paintFavorite,current:()=>issues[current]?.[4]??null,openIssue:(id,page)=>{const i=issues.findIndex(x=>x[4]===id);if(i<0)return false;if(i!==current){paintIssue(i,true);focusBy(i)}readerOpen($('preview'),i,page);return true;}};
 }

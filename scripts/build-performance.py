@@ -16,6 +16,7 @@ def bundle(label,files,ext):
 js=bundle('shared',common,'js');css=bundle('shared',styles,'css')
 for page in ROOT.glob('*.html'):
  text=page.read_text()
+ if page.stem=='reader' and 'data-legacy-reader-redirect' in text:continue
  # Restore source entries first so repeated builds remain deterministic.
  text=re.sub(r'<script defer src="assets/dist/[^\"]+" data-sources="([^\"]+)"></script>',lambda m:''.join(f'<script defer src="{x}"></script>' for x in m[1].split()),text)
  text=re.sub(r'<link rel="stylesheet" href="assets/dist/[^\"]+" data-sources="([^\"]+)">',lambda m:''.join(f'<link rel="stylesheet" href="{x}">' for x in m[1].split()),text)
