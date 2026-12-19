@@ -1,0 +1,67 @@
+@font-face{font-family:FolioTajawal;src:url(folio-art/tajawal-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:FolioTajawal;src:url(folio-art/tajawal-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:FolioLalezar;src:url(folio-art/lalezar-400.woff) format("woff");font-weight:400;font-display:swap}
+.printroom{position:absolute;inset:3px 1px 1px;overflow:hidden;isolation:isolate;pointer-events:none;z-index:-1;direction:ltr}
+.printroom__paperfield{position:absolute;inset:-14px;transform:translate3d(var(--print-x,0px),var(--print-y,0px),0);transition:transform .64s cubic-bezier(.18,.8,.25,1)}
+.printroom__sheet{position:absolute;margin:0;width:var(--w);left:var(--x);top:var(--y);aspect-ratio:.708;transform:rotate(var(--a));box-sizing:border-box;border:1px solid #ffe5b387;outline:1px solid #121e2e80;background:#b3a58e;box-shadow:0 2px 2px #071019a1,8px 18px 25px #030711a3;opacity:var(--o);overflow:hidden}
+.printroom__sheet img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.67) contrast(1.02);mix-blend-mode:multiply}
+.printroom__sheet--page img{filter:grayscale(.6) sepia(.17) contrast(.96)}
+.printroom__sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffe8c327,transparent 24% 71%,#13202f40);box-shadow:inset 2px 1px 4px #fff3}
+.printroom__veil{position:absolute;inset:0;background:radial-gradient(ellipse 49% 60% at 50% 43%,#18263b 0%,#18263bee 35%,#1423378a 72%,transparent 100%),linear-gradient(180deg,#101b2ce8,transparent 23% 68%,#101a2aea);box-shadow:inset 0 0 95px 18px #0c1524b0}
+.printroom__light{position:absolute;inset:-2%;background:linear-gradient(116deg,transparent 12%,#ffe2ae18 26%,transparent 39%,transparent 63%,#83ded51a 76%,transparent 88%);transform:translate3d(-3%,0,0);animation:printroom-lamp 19s ease-in-out infinite alternate;opacity:.79;mix-blend-mode:screen}
+.printroom__grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:screen;background-image:radial-gradient(circle at 1px 1px,#f5e7cb40 .6px,transparent .84px);background-size:5px 5px;mask-image:linear-gradient(90deg,#000 3%,transparent 38% 62%,#000 97%)}
+.printroom__register{position:absolute;inset:0;background:var(--registration) center/100% 100% no-repeat;opacity:.71}
+@keyframes printroom-lamp{to{transform:translate3d(4%,0,0);opacity:.49}}
+@media(max-width:700px){
+ .printroom__sheet{width:calc(var(--w)*1.46);left:var(--mx,var(--x));top:var(--my,var(--y));opacity:calc(var(--o)*.91)}
+ .printroom__sheet:nth-child(5),.printroom__sheet:nth-child(9){display:none}
+ .printroom__veil{background:radial-gradient(ellipse 69% 57% at 50% 42%,#18263b 0%,#18263bf5 40%,#14233775 89%,transparent 100%),linear-gradient(180deg,#101a2aef 0%,transparent 24% 69%,#101a2af5 96%);box-shadow:inset 0 0 54px #0c1524c2}
+ .printroom__register{background-size:135% 100%;opacity:.49}
+}
+@media(prefers-reduced-motion:reduce){.printroom__paperfield,.printroom__light{transform:none;transition:none;animation:none}}
+
+
+.press-main{position:relative;isolation:isolate;padding:23px 0 14px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#26384e 0,#17273a 51%,#101b2a 100%);width:100%;max-width:none}
+.press-main .press-shell{width:min(1600px,calc(100% - clamp(24px,4.6vw,83px)));position:relative;z-index:1}
+.press-main .printroom{inset:0;z-index:0}
+.press-main .printroom__paperfield{inset:-25px;transform:translate3d(var(--scene-x,0px),var(--scene-y,0px),0);transition:none}
+.press-main .printroom__light{animation:none;transform:translate3d(var(--light-x,0px),var(--light-y,0px),0);opacity:.55}
+.press-main .printroom__veil{background:radial-gradient(ellipse 54% 63% at 50% 48%,#18263bf7 0%,#18263be8 32%,#14233766 75%,transparent 100%),linear-gradient(180deg,#0e1928b8,transparent 30% 74%,#101a2ad6);box-shadow:inset 0 0 65px #0c1524a3}
+.press-main .printroom__register{opacity:.45}
+.press-main.section{width:100%;max-width:none;margin:0;padding:23px 0 16px;background:radial-gradient(ellipse at 50% 48%,#26384e 0,#17273a 51%,#101b2a 100%);color:#f7efdb}
+.press-main .press-shell{max-width:none}
+.press-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.press-heading h1{font:400 clamp(28px,4vw,52px)/1.18 FolioLalezar,Lalezar,FolioTajawal,Tajawal,sans-serif;margin:0;color:#f7efdb;text-shadow:0 2px 14px #101a2a}
+.press-heading p{color:#c1cfdb;margin:4px 0 0;font-size:14px}
+.press-heading .press-total{color:#e2f894;border:1px solid #b1d64565;border-radius:8px;background:#142430d9;font-size:13px;padding:6px 12px;white-space:nowrap}
+.press-crumb{display:inline-flex;align-items:center;gap:7px;color:#d6f2a8;font-size:13px;margin-bottom:6px;text-decoration:none}
+.press-main .library-filters{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:0 0 9px;padding:0;background:none;border:0}
+.press-main .library-filters label{color:#e1edf3;font-size:12px}
+.press-main .library-search{flex:1;min-width:170px}
+.press-main .library-filters .field,.press-main .saved-filter,.press-main .library-categories button{min-height:39px;background:#152337ed;color:#f5eed8;border:1px solid #556b80;border-radius:6px}
+.press-main .library-filters .field{width:100%}
+.press-main .saved-filter[aria-pressed=true],.press-main .library-categories button[aria-pressed=true]{background:#c8f31d;color:#132011;border-color:#c8f31d}
+.press-main .library-categories{gap:7px;margin:0}
+.press-main .library-categories button svg{display:none}
+.press-main .shelf-heading{margin:4px 0 0;justify-content:flex-end;min-height:19px}
+.press-main #magazineCount{color:#d0e0ed;font-size:13px;margin:0}
+.press-main .press-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.press-main .library-status{color:#e2efdc;margin:0}
+.press-main .library-status:empty{display:none}
+.press-main #folio-host:not([hidden]){display:block}
+.press-main .magazine-shelf[hidden],.press-main #folio-host[hidden]{display:none!important}
+@media(max-width:820px){
+ .press-main.section{padding-top:14px}
+ .press-main .press-shell{width:calc(100% - 24px)}
+ .press-heading{gap:8px;margin-bottom:10px}
+ .press-heading p:not(.press-total){display:none}
+ .press-heading .press-total{font-size:11px;padding:4px 6px}
+ .press-main .library-search{min-width:120px}
+ .press-main .library-filters label:nth-child(2){max-width:105px}
+ .press-main .library-filters .field,.press-main .saved-filter,.press-main .library-categories button{font-size:12px;padding-inline:6px}
+ .press-main .printroom__veil{background:radial-gradient(ellipse 95% 57% at 50% 48%,#17263aec 18%,#18263ba8 64%,transparent),linear-gradient(180deg,#0e192880,transparent 45%,#0e1928ac)}
+}
+.press-main .library-filters label>.press-visually-hidden{position:absolute!important}
+.press-main .library-filters .field,.press-main .saved-filter{height:39px;min-height:39px;padding-block:5px}
+.press-main .library-categories button{min-height:35px;padding-block:4px}
+.press-main .shelf-heading{margin-top:3px}
